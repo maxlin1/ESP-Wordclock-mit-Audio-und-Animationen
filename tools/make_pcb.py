@@ -30,7 +30,7 @@ SES = os.path.join(HW, "wortuhr-platine.ses")
 STD = "/usr/share/kicad/footprints"
 OWN = os.path.join(HW, "Wordclock.pretty")
 
-W, H = 60.0, 50.0  # board outline in mm
+W, H = 62.5, 52.0  # board outline in mm
 
 mm = pcbnew.FromMM
 
@@ -47,14 +47,14 @@ def pt(x, y):
 # reference, library, footprint, x, y, rotation, value
 PARTS = [
     ("U1", OWN, "ESP32_D1_mini_Socket", 10.6, 4, 0, "ESP32 D1 mini"),
-    ("IC1", OWN, "DFPlayer_Mini_Socket", 39, 9, 0, "DFPlayer Mini"),
-    ("R2", f"{STD}/Resistor_THT.pretty", "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", 41.5, 13.5, 0, "220"),
-    ("R1", f"{STD}/Resistor_THT.pretty", "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", 41.5, 21.5, 0, "3R9"),
-    ("C1", f"{STD}/Capacitor_THT.pretty", "CP_Radial_D6.3mm_P2.50mm", 38.75, 37, 0, "220uF"),
-    ("U2", f"{STD}/Connector_PinSocket_2.54mm.pretty", "PinSocket_1x04_P2.54mm_Vertical", 38.6, 30.5, 90, "BME280"),
-    ("J1", f"{STD}/TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal", 10.1, 45, 0, "LED"),
-    ("J2", f"{STD}/Connector_PinHeader_2.54mm.pretty", "PinHeader_2x08_P2.54mm_Vertical", 25.5, 46.04, 90, "5V/GND"),
-    ("J3", f"{STD}/TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", 54.5, 39, 90, "Speaker"),
+    ("IC1", OWN, "DFPlayer_Mini_Socket", 41.5, 9, 0, "DFPlayer Mini"),
+    ("R2", f"{STD}/Resistor_THT.pretty", "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", 44, 13.5, 0, "220"),
+    ("R1", f"{STD}/Resistor_THT.pretty", "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", 44, 21.5, 0, "3R9"),
+    ("C1", f"{STD}/Capacitor_THT.pretty", "CP_Radial_D6.3mm_P2.50mm", 40.5, 38, 0, "220uF"),
+    ("U2", f"{STD}/Connector_PinSocket_2.54mm.pretty", "PinSocket_1x04_P2.54mm_Vertical", 43.5, 31.5, 90, "BME280"),
+    ("J1", f"{STD}/TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal", 10.1, 47, 0, "LED"),
+    ("J2", f"{STD}/Connector_PinHeader_2.54mm.pretty", "PinHeader_2x08_P2.54mm_Vertical", 25.5, 48.04, 90, "5V/GND"),
+    ("J3", f"{STD}/TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", 57.5, 42, 90, "Speaker"),
     ("H1", f"{STD}/MountingHole.pretty", "MountingHole_3.2mm_M3", 3.5, 3.5, 0, "M3"),
     ("H2", f"{STD}/MountingHole.pretty", "MountingHole_3.2mm_M3", W - 3.5, 3.5, 0, "M3"),
     ("H3", f"{STD}/MountingHole.pretty", "MountingHole_3.2mm_M3", 3.5, H - 3.5, 0, "M3"),
@@ -83,19 +83,34 @@ SPEAKER = ("SPK1", "SPK_P", "SPK2")
 
 # silkscreen labels: text, x, y, size, rotation
 LABELS = [
-    ("LED-Streifen", 15.18, 37.0, 0.9, 0),
-    ("+5V", 10.1, 38.7, 0.9, 0), ("GND", 15.18, 38.7, 0.9, 0), ("DATA", 20.26, 38.7, 0.9, 0),
-    ("GND", 46.3, 43.5, 0.8, 0), ("+5V", 46.3, 46.04, 0.8, 0),
-    ("Verteiler +5V / GND", 34.4, 48.9, 0.9, 0),
-    ("VIN", 38.6, 32.9, 0.8, 0), ("GND", 41.14, 32.9, 0.8, 0),
-    ("SCL", 43.68, 32.9, 0.8, 0), ("SDA", 46.22, 32.9, 0.8, 0),
-    ("BME280", 48.5, 31.0, 0.8, 90),
-    ("Lautsprecher", 54.2, 29.9, 0.8, 0),
+    ("LED-Streifen", 15.18, 39.0, 0.9, 0),
+    ("+5V", 10.1, 40.7, 0.9, 0), ("GND", 15.18, 40.7, 0.9, 0), ("DATA", 20.26, 40.7, 0.9, 0),
+    ("GND", 46.7, 45.5, 0.8, 0), ("+5V", 46.7, 48.04, 0.8, 0),
+    ("Verteiler +5V / GND", 34.4, 50.9, 0.9, 0),
+    ("VIN", 43.5, 29.5, 0.8, 0), ("GND", 46.04, 29.5, 0.8, 0),
+    ("SCL", 48.58, 29.5, 0.8, 0), ("SDA", 51.12, 29.5, 0.8, 0),
+    ("BME280", 41.2, 31.5, 0.8, 90),
+    ("Lautsprecher", 57.5, 32.6, 0.8, 0),
     ("ESP32 D1 mini  (USB unten)", 22.03, 29.0, 1.0, 0),
     ("Antenne steht oben über", 22.03, 1.4, 0.8, 0),
     ("Wortuhr mit Audio", 22.03, 32.4, 1.2, 0),
     ("github.com/maxlin1", 22.03, 34.5, 0.8, 0),
 ]
+
+# Bodies of the plugged-in modules (x0, y0, x1, y1 in mm). They are bigger
+# than their pin headers; drawn on Dwgs.User and checked for clearance.
+BODIES = {
+    # ESP32 D1 mini 31.4 x 39 mm, antenna above the board edge
+    "ESP32 D1 mini": (10.6 - 4.27, 4 - 12.5, 10.6 + 27.13, 4 + 26.5),
+    # DFPlayer Mini 20 x 20 mm around its pins
+    "DFPlayer Mini": (41.5 - 1.11, 9 - 1.11, 41.5 + 18.89, 9 + 18.89),
+    # BME280 board standing upright in its socket, about 10.5 mm wide
+    "BME280": (43.5 + 3.81 - 5.25, 31.5 - 1.3, 43.5 + 3.81 + 5.25, 31.5 + 1.3),
+    # electrolytic capacitor, 6.3 mm diameter
+    "C1": (40.5 + 1.25 - 3.4, 38 - 3.4, 40.5 + 1.25 + 3.4, 38 + 3.4),
+}
+MIN_GAP = 1.5
+STRIP_TOP = 43.0  # top edge of the 5 V plane
 
 
 def write_project():
@@ -143,6 +158,28 @@ def write_project():
         json.dump(pro, f, indent=2)
 
 
+def check_bodies():
+    """The module bodies must not touch each other or the terminals."""
+    boxes = dict(BODIES)
+    # terminal blocks and the 2x8 header are tall as well
+    boxes["J1"] = (10.1 - 2.54, 47 - 5.2, 10.1 + 12.7, 47 + 4.6)
+    boxes["J2"] = (25.5 - 1.27, 48.04 - 2.54 - 1.27, 25.5 + 17.78 + 1.27, 48.04 + 1.27)
+    boxes["J3"] = (57.5 - 5.2, 42 - 5.08 - 2.54, 57.5 + 4.6, 42 + 2.54)
+    names = list(boxes)
+    bad = False
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            ax0, ay0, ax1, ay1 = boxes[a]
+            bx0, by0, bx1, by1 = boxes[b]
+            gx = max(bx0 - ax1, ax0 - bx1)
+            gy = max(by0 - ay1, ay0 - by1)
+            gap = max(gx, gy)
+            if gap < (1.0 if {a, b} == {"J1", "J2"} else MIN_GAP):
+                print(f"  too close: {a} / {b}: {gap:.2f} mm")
+                bad = True
+    print("bodies: ok" if not bad else "bodies: CHECK")
+
+
 def place():
     board = pcbnew.NewBoard(PCB)
     nets = {}
@@ -172,7 +209,7 @@ def place():
         fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
         fp.Reference().SetTextThickness(mm(0.12))
         fp.Value().SetVisible(False)
-    fps["C1"].Reference().SetPosition(pt(34.6, 37))
+    fps["C1"].Reference().SetPosition(pt(36.3, 38))
     for ref in ("H1", "H2", "H3", "H4", "J1", "J2", "J3", "U2"):
         fps[ref].Reference().SetVisible(False)
 
@@ -204,6 +241,19 @@ def place():
         t.SetTextThickness(mm(size * 0.15))
         t.SetTextAngle(pcbnew.EDA_ANGLE(rot, pcbnew.DEGREES_T))
         board.Add(t)
+
+    for name, (x0, y0, x1, y1) in BODIES.items():
+        r_ = pcbnew.PCB_SHAPE(board)
+        r_.SetShape(pcbnew.SHAPE_T_RECT)
+        r_.SetStart(pt(x0, y0)); r_.SetEnd(pt(x1, y1))
+        r_.SetLayer(pcbnew.Dwgs_User); r_.SetWidth(mm(0.15))
+        board.Add(r_)
+        t = pcbnew.PCB_TEXT(board)
+        t.SetText(name); t.SetLayer(pcbnew.Dwgs_User)
+        t.SetPosition(pt((x0 + x1) / 2, max(y0, 0) + 1.5))
+        t.SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
+        board.Add(t)
+    check_bodies()
 
     board.Save(PCB)
     write_project()
@@ -271,16 +321,17 @@ def import_ses(board, path):
         vias[ps[1]] = int(float(circle[2]) * scale)
     count = 0
     for net in find(find(routes, "network_out")[0], "net"):
-        # every GND pad is a through-hole pad on the bottom ground plane, so
-        # GND needs no traces (they would only cut the planes)
-        if net[1] == "GND":
-            continue
         ni = board.FindNet(net[1])
         for wire in find(net, "wire"):
             path_ = find(wire, "path")[0]
             layer, width = layers[path_[1]], int(float(path_[2]) * scale)
             xy = [float(v) for v in path_[3:]]
             pts = [(int(xy[i] * scale), int(-xy[i + 1] * scale)) for i in range(0, len(xy), 2)]
+            # no GND traces on the top side of the LED power strip: they
+            # would cut the 5 V plane (GND has the whole bottom side there)
+            if net[1] == "GND" and layer == pcbnew.F_Cu and \
+                    max(y for _, y in pts) > mm(STRIP_TOP + OY):
+                continue
             for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
                 t = pcbnew.PCB_TRACK(board)
                 t.SetStart(pcbnew.VECTOR2I(x1, y1)); t.SetEnd(pcbnew.VECTOR2I(x2, y2))
@@ -308,7 +359,7 @@ def finish():
     # GND plane on the bottom, 5 V plane on the top along the power strip
     # between the LED terminal and the distribution header (LED current).
     add_zone(board, "GND", pcbnew.B_Cu, full)
-    add_zone(board, "+5V", pcbnew.F_Cu, [(e, 41.0), (45.2, 41.0), (45.2, H - e), (e, H - e)])
+    add_zone(board, "+5V", pcbnew.F_Cu, [(e, STRIP_TOP), (45.2, STRIP_TOP), (45.2, H - e), (e, H - e)])
     for fp in board.GetFootprints():
         for pad in fp.Pads():
             if pad.GetNetname() == "GND" and fp.GetReference() not in ("J1", "J2"):
