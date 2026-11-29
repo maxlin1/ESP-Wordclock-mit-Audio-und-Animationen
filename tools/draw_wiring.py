@@ -291,22 +291,18 @@ text(JX0 + 80, JY0 + 44, "−", 18, "#ffffff", "middle", "bold")
 # rails
 wire("gnd", [(150, GND_Y), (1762, GND_Y)])
 wire("5v", [(40, V5_Y), (1740, V5_Y)])
-# power input: GND direct, +5V through a Schottky diode (reverse polarity)
+# power input
 wire("gnd", [(1640, JY0 + 18), (1640, GND_Y)], dots=[(1640, GND_Y)])
 wire("5v", [(1590, JY0 + 18), (1590, V5_Y)], dots=[(1590, V5_Y)])
-add(f'<rect x="1579" y="955" width="22" height="42" rx="4" fill="#222"/>')
-add(f'<rect x="1579" y="958" width="22" height="7" fill="#cfcfcf"/>')
-text(1570, 975, "Diode", 15, "#333", "end", "bold")
-text(1570, 993, "Schottky", 13, "#555", "end")
 
-# capacitor 1800 uF between the rails
+# capacitor C1 220 uF between the rails
 CX = 1180
 add(f'<rect x="{CX - 10}" y="{V5_Y + 18}" width="46" height="66" rx="8" fill="#1d3f8f" stroke="#0e2457" stroke-width="2"/>')
 add(f'<rect x="{CX + 20}" y="{V5_Y + 18}" width="12" height="66" fill="#9fb3e0"/>')
 wire("5v", [(CX, V5_Y + 18), (CX, V5_Y)], dots=[(CX, V5_Y)])
 wire("gnd", [(CX + 26, V5_Y + 18), (CX + 26, GND_Y)], dots=[(CX + 26, GND_Y)])
-text(CX - 18, V5_Y + 44, "1800 µF", 15, "#333", "end", "bold")
-text(CX - 18, V5_Y + 62, "6,3 V", 13, "#555", "end")
+text(CX - 18, V5_Y + 44, "220 µF", 15, "#333", "end", "bold")
+text(CX - 18, V5_Y + 62, "Elko C1", 13, "#555", "end")
 
 # ESP supply
 wire("gnd", [P["GND"], (P["GND"][0], GND_Y)], dots=[(P["GND"][0], GND_Y)])
@@ -316,8 +312,8 @@ wire("5v", [P["5V"], (P["5V"][0], V5_Y)], dots=[(P["5V"][0], V5_Y)])
 wire("gnd", [(SPX, S_GND), (330, S_GND), (330, GND_Y)], dots=[(330, GND_Y)])
 wire("5v", [(SPX, S_5V), (40, S_5V), (40, V5_Y)])
 
-# 3,3 V to the BME280
-wire("3v3", [P["3V3"], (P["3V3"][0], 70), (1300, 70), (1300, 690), (BP["VIN"][0], 690), BP["VIN"]])
+# 5 V to the BME280 (module with its own voltage regulator)
+wire("5v", [BP["VIN"], (BP["VIN"][0], 690), (1300, 690), (1300, V5_Y)], dots=[(1300, V5_Y)])
 
 # LED data IO5 -> Din
 wire("led", [P["IO5"], (P["IO5"][0], 470), (65, 470), (65, S_DIN), (SPX, S_DIN)])
@@ -328,9 +324,9 @@ wire("tx", [P["IO18"], (P["IO18"][0], 108), (DP["RX"][0], 108), DP["RX"]])
 # DFPlayer TX -> IO17 (D3)
 wire("rx", [P["IO17"], (P["IO17"][0], 860), (1245, 860), (1245, 150), (DP["TX"][0], 150), DP["TX"]])
 
-# BUSY -> 2k2 -> IO26 (D0)
+# BUSY -> 220 Ohm -> IO26 (D0)
 wire("busy", [P["IO26"], (P["IO26"][0], 465), (DP["BUSY"][0], 465), DP["BUSY"]])
-resistor(700, 465, [RED, RED, RED, GLD], "2,2 kΩ")
+resistor(700, 465, [RED, RED, BRN, GLD], "220 Ω")
 
 # I2C
 wire("scl", [P["IO22"], (P["IO22"][0], 800), (BP["SCL"][0], 800), BP["SCL"]])

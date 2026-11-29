@@ -203,10 +203,6 @@
 <path d="M1590 1028 L1590 945" fill="none" stroke="#7d0e12" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1590 1028 L1590 945" fill="none" stroke="#c4161c" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="1590" cy="945" r="7.5" fill="#7d0e12"/>
-<rect x="1579" y="955" width="22" height="42" rx="4" fill="#222"/>
-<rect x="1579" y="958" width="22" height="7" fill="#cfcfcf"/>
-<text x="1570" y="975" font-family="'Droid Sans', 'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#333" text-anchor="end" font-weight="bold">Diode</text>
-<text x="1570" y="993" font-family="'Droid Sans', 'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#555" text-anchor="end" font-weight="normal">Schottky</text>
 <rect x="1170" y="963" width="46" height="66" rx="8" fill="#1d3f8f" stroke="#0e2457" stroke-width="2"/>
 <rect x="1200" y="963" width="12" height="66" fill="#9fb3e0"/>
 <path d="M1180 963 L1180 945" fill="none" stroke="#7d0e12" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
@@ -215,8 +211,8 @@
 <path d="M1206 963 L1206 954 A9 9 0 0 1 1206 936 L1206 905" fill="none" stroke="#000000" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M1206 963 L1206 954 A9 9 0 0 1 1206 936 L1206 905" fill="none" stroke="#2b2b2b" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="1206" cy="905" r="7.5" fill="#000000"/>
-<text x="1162" y="989" font-family="'Droid Sans', 'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#333" text-anchor="end" font-weight="bold">1800 µF</text>
-<text x="1162" y="1007" font-family="'Droid Sans', 'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#555" text-anchor="end" font-weight="normal">6,3 V</text>
+<text x="1162" y="989" font-family="'Droid Sans', 'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" fill="#333" text-anchor="end" font-weight="bold">220 µF</text>
+<text x="1162" y="1007" font-family="'Droid Sans', 'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#555" text-anchor="end" font-weight="normal">Elko C1</text>
 <path d="M270 735 L270 905" fill="none" stroke="#000000" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M270 735 L270 905" fill="none" stroke="#2b2b2b" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="270" cy="905" r="7.5" fill="#000000"/>
@@ -228,10 +224,11 @@
 <circle cx="330" cy="905" r="7.5" fill="#000000"/>
 <path d="M392 1128 L40 1128 L40 945" fill="none" stroke="#7d0e12" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M392 1128 L40 1128 L40 945" fill="none" stroke="#c4161c" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M210 575 L210 70 L1300 70 L1300 690 L1365 690 L1365 642" fill="none" stroke="#8f5207" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M210 575 L210 70 L1300 70 L1300 690 L1365 690 L1365 642" fill="none" stroke="#e8850c" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M270 575 L270 470 L219 470 A9 9 0 0 0 201 470 L65 470 L65 936 A9 9 0 0 0 65 954 L65 1095 L392 1095" fill="none" stroke="#1c6b29" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M270 575 L270 470 L219 470 A9 9 0 0 0 201 470 L65 470 L65 936 A9 9 0 0 0 65 954 L65 1095 L392 1095" fill="none" stroke="#2fb344" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1365 642 L1365 690 L1300 690 L1300 896 A9 9 0 0 0 1300 914 L1300 945" fill="none" stroke="#7d0e12" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1365 642 L1365 690 L1300 690 L1300 896 A9 9 0 0 0 1300 914 L1300 945" fill="none" stroke="#c4161c" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="1300" cy="945" r="7.5" fill="#7d0e12"/>
+<path d="M270 575 L270 470 L65 470 L65 936 A9 9 0 0 0 65 954 L65 1095 L392 1095" fill="none" stroke="#1c6b29" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M270 575 L270 470 L65 470 L65 936 A9 9 0 0 0 65 954 L65 1095 L392 1095" fill="none" stroke="#2fb344" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M450 575 L450 108 L1099 108 L1099 222" fill="none" stroke="#0f4c82" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M450 575 L450 108 L1099 108 L1099 222" fill="none" stroke="#1c7ed6" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M390 735 L390 860 L1245 860 L1245 150 L1108 150 A9 9 0 0 0 1090 150 L1055 150 L1055 222" fill="none" stroke="#0b6e63" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
@@ -242,19 +239,19 @@
 <path d="M674 454 q-6 0 -6 6 v10 q0 6 6 6 h52 q6 0 6 -6 v-10 q0 -6 -6 -6 z" fill="#e7c48d" stroke="#a9884f" stroke-width="2"/>
 <rect x="680" y="454" width="5" height="22" fill="#d62828"/>
 <rect x="690" y="454" width="5" height="22" fill="#d62828"/>
-<rect x="700" y="454" width="5" height="22" fill="#d62828"/>
+<rect x="700" y="454" width="5" height="22" fill="#7b4a1e"/>
 <rect x="718" y="454" width="5" height="22" fill="#c9a227"/>
-<text x="700" y="447" font-family="'Droid Sans', 'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#333" text-anchor="middle" font-weight="bold">2,2 kΩ</text>
-<path d="M510 735 L510 800 L1236 800 A9 9 0 0 1 1254 800 L1445 800 L1445 642" fill="none" stroke="#5c3f10" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M510 735 L510 800 L1236 800 A9 9 0 0 1 1254 800 L1445 800 L1445 642" fill="none" stroke="#9c6b1c" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M450 735 L450 825 L1236 825 A9 9 0 0 1 1254 825 L1485 825 L1485 642" fill="none" stroke="#682579" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M450 735 L450 825 L1236 825 A9 9 0 0 1 1254 825 L1485 825 L1485 642" fill="none" stroke="#ae3ec9" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1143 222 L1143 159 A9 9 0 0 1 1143 141 L1143 79 A9 9 0 0 1 1143 61 L1143 40 L1740 40 L1740 896 A9 9 0 0 0 1740 914 L1740 945" fill="none" stroke="#7d0e12" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1143 222 L1143 159 A9 9 0 0 1 1143 141 L1143 79 A9 9 0 0 1 1143 61 L1143 40 L1740 40 L1740 896 A9 9 0 0 0 1740 914 L1740 945" fill="none" stroke="#c4161c" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M879 222 L879 117 A9 9 0 0 1 879 99 L879 79 A9 9 0 0 1 879 61 L879 22 L1762 22 L1762 905" fill="none" stroke="#000000" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M879 222 L879 117 A9 9 0 0 1 879 99 L879 79 A9 9 0 0 1 879 61 L879 22 L1762 22 L1762 905" fill="none" stroke="#2b2b2b" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1405 642 L1405 710 L1280 710 L1280 791 A9 9 0 0 0 1280 809 L1280 816 A9 9 0 0 0 1280 834 L1280 905" fill="none" stroke="#000000" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
-<path d="M1405 642 L1405 710 L1280 710 L1280 791 A9 9 0 0 0 1280 809 L1280 816 A9 9 0 0 0 1280 834 L1280 905" fill="none" stroke="#2b2b2b" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="700" y="447" font-family="'Droid Sans', 'Open Sans', 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" fill="#333" text-anchor="middle" font-weight="bold">220 Ω</text>
+<path d="M510 735 L510 800 L1236 800 A9 9 0 0 1 1254 800 L1291 800 A9 9 0 0 1 1309 800 L1445 800 L1445 642" fill="none" stroke="#5c3f10" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M510 735 L510 800 L1236 800 A9 9 0 0 1 1254 800 L1291 800 A9 9 0 0 1 1309 800 L1445 800 L1445 642" fill="none" stroke="#9c6b1c" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M450 735 L450 825 L1236 825 A9 9 0 0 1 1254 825 L1291 825 A9 9 0 0 1 1309 825 L1485 825 L1485 642" fill="none" stroke="#682579" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M450 735 L450 825 L1236 825 A9 9 0 0 1 1254 825 L1291 825 A9 9 0 0 1 1309 825 L1485 825 L1485 642" fill="none" stroke="#ae3ec9" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1143 222 L1143 159 A9 9 0 0 1 1143 141 L1143 40 L1740 40 L1740 896 A9 9 0 0 0 1740 914 L1740 945" fill="none" stroke="#7d0e12" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1143 222 L1143 159 A9 9 0 0 1 1143 141 L1143 40 L1740 40 L1740 896 A9 9 0 0 0 1740 914 L1740 945" fill="none" stroke="#c4161c" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M879 222 L879 117 A9 9 0 0 1 879 99 L879 22 L1762 22 L1762 905" fill="none" stroke="#000000" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M879 222 L879 117 A9 9 0 0 1 879 99 L879 22 L1762 22 L1762 905" fill="none" stroke="#2b2b2b" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1405 642 L1405 710 L1309 710 A9 9 0 0 0 1291 710 L1280 710 L1280 791 A9 9 0 0 0 1280 809 L1280 816 A9 9 0 0 0 1280 834 L1280 905" fill="none" stroke="#000000" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M1405 642 L1405 710 L1309 710 A9 9 0 0 0 1291 710 L1280 710 L1280 791 A9 9 0 0 0 1280 809 L1280 816 A9 9 0 0 0 1280 834 L1280 905" fill="none" stroke="#2b2b2b" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
 <circle cx="1280" cy="905" r="7.5" fill="#000000"/>
 <path d="M923 222 L923 175 L888 175 A9 9 0 0 0 870 175 L624 175" fill="none" stroke="#495057" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
 <path d="M923 222 L923 175 L888 175 A9 9 0 0 0 870 175 L624 175" fill="none" stroke="#868e96" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
