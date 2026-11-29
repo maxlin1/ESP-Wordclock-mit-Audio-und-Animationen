@@ -1,0 +1,8 @@
+# intermediate files of tools/make_pcb.py
+*.dsn
+*.ses
+drc.rpt
+*.kicad_prl
+*-backups/
+fp-info-cache
+logs/
