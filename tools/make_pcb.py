@@ -2,7 +2,7 @@
 """
 Builds the KiCad board of the word clock controller: 120 x 32 mm with an
 ESP32 D1 mini (on a WeMos D1 mini compatible socket), DFPlayer Mini, BME280,
-terminals for the USB-C power socket and the speaker, a 5 V / GND
+terminals for the 5 V input (USB-C socket) and the speaker, a 5 V / GND
 distribution header plus data pin for the LED strip, and connectors for an
 LDR, an I2C sensor (BH1750) and three buttons.
 
@@ -61,11 +61,10 @@ DF_X, DF_Y = 72.4, 26.5
 
 # reference, library, footprint, x, y, rotation, value
 PARTS = [
-    # left end: USB-C power (entry towards the top edge) and speaker (bottom)
-    ("J4", TB35, "TerminalBlock_Phoenix_PT-1,5-4-3.5-H_1x04_P3.50mm_Horizontal", 13.4, 5.4, 180, "USB-C"),
+    # left end: 5 V from the USB-C socket (entry towards the top edge) and
+    # speaker (bottom)
+    ("J4", TB35, "TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal", 13.4, 5.4, 180, "5V in"),
     ("J3", TB35, "TerminalBlock_Phoenix_PT-1,5-2-3.5-H_1x02_P3.50mm_Horizontal", 3.5, 26.6, 0, "Speaker"),
-    ("R4", *RES, 2.0, 13.6, 0, "5k1"),
-    ("R5", *RES, 2.0, 17.1, 0, "5k1"),
     ("U1", OWN, "ESP32_D1_mini_Socket", ESP_X, ESP_Y, 0, "ESP32 D1 mini"),
     # LED strip: 5 V / GND distribution header and the data pin
     ("J2", HDR, "PinHeader_2x06_P2.54mm_Vertical", 52.0, 27.4, 90, "5V/GND"),
@@ -91,7 +90,7 @@ NETS = {
     "+5V": [("U1", "9"), ("IC1", "1"), ("U2", "1"), ("C1", "1"), ("J4", "1")]
     + [("J2", str(n)) for n in range(1, 12, 2)],
     "GND": [("U1", "10"), ("IC1", "7"), ("IC1", "10"), ("U2", "2"), ("C1", "2"),
-            ("J4", "2"), ("R3", "2"), ("R4", "2"), ("R5", "2"), ("J6", "2"), ("J7", "1")]
+            ("J4", "2"), ("R3", "2"), ("J6", "2"), ("J7", "1")]
     + [("J2", str(n)) for n in range(2, 13, 2)],
     "+3V3": [("U1", "8"), ("J5", "1"), ("J6", "1")],
     "LED_DATA": [("U1", "7"), ("J1", "1")],          # D8 / GPIO 5
@@ -105,8 +104,6 @@ NETS = {
     "SPK_P": [("R1", "2"), ("J3", "1")],
     "SPK2": [("IC1", "6"), ("J3", "2")],
     "LDR": [("U1", "2"), ("J5", "2"), ("R3", "1")],   # A0 / GPIO 36, LDR to 3V3, 10k to GND
-    "CC1": [("J4", "3"), ("R5", "1")],               # 5.1k: USB-C charger delivers 5 V
-    "CC2": [("J4", "4"), ("R4", "1")],
     "BTN_POWER": [("U1", "11"), ("J7", "2")],        # D4 / GPIO 16
     "BTN_MODE": [("U1", "5"), ("J7", "3")],          # D6 / GPIO 19
     "BTN_SPEED": [("U1", "6"), ("J7", "4")],         # D7 / GPIO 23
@@ -116,9 +113,9 @@ SPEAKER = ("SPK1", "SPK_P", "SPK2")
 
 # silkscreen labels: text, x, y, size, rotation
 LABELS = [
-    # USB-C terminal (pins from right to left) and speaker
-    ("5V", 13.4, 9.9, 0.8, 0), ("GND", 9.9, 9.9, 0.8, 0), ("CC1", 6.4, 9.9, 0.8, 0), ("CC2", 2.9, 9.9, 0.8, 0),
-    ("USB-C Netzteil", 8.1, 11.2, 0.8, 0),
+    # 5 V input from the USB-C socket (pins from right to left) and speaker
+    ("+5V", 13.4, 9.9, 0.8, 0), ("GND", 9.9, 9.9, 0.8, 0),
+    ("Netzteil 5 V", 11.65, 11.4, 0.8, 0), ("(USB-C-Buchse)", 11.65, 12.8, 0.8, 0),
     ("Lautsprecher", 6.0, 20.6, 0.8, 0),
     ("LS", 3.5, 22.0, 0.8, 0), ("LS", 7.0, 22.0, 0.8, 0),
     ("ESP32 D1 mini", ESP_X + 11.43, 12.0, 1.0, 0),
@@ -157,7 +154,7 @@ BODIES = {
     "C1": (55.25 - 3.4, 14.0 - 3.4, 55.25 + 3.4, 14.0 + 3.4),
 }
 TALL = {
-    "J4": (13.4 - 12.75, 5.4 - 4.1, 13.4 + 2.25, 5.4 + 3.1),
+    "J4": (13.4 - 5.75, 5.4 - 4.1, 13.4 + 2.25, 5.4 + 3.1),
     "J3": (3.5 - 2.25, 26.6 - 3.1, 3.5 + 5.75, 26.6 + 4.1),
     "J2": (52.0 - 1.27, 27.4 - 2.54 - 1.27, 52.0 + 5 * 2.54 + 1.27, 27.4 + 1.27),
     "J1": (68.5 - 1.27, 27.4 - 1.27, 68.5 + 1.27, 27.4 + 1.27),
@@ -267,7 +264,7 @@ def place():
         fp.Value().SetVisible(False)
     fps["C1"].Reference().SetPosition(pt(50.3, 14.0))
     # resistor names inside their bodies
-    for ref in ("R1", "R2", "R3", "R4", "R5"):
+    for ref in ("R1", "R2", "R3"):
         fp = fps[ref]
         a, b = [p_.GetPosition() for p_ in fp.Pads()]
         fp.Reference().SetPosition(pcbnew.VECTOR2I((a.x + b.x) // 2, (a.y + b.y) // 2))

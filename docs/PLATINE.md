@@ -2,14 +2,14 @@
 
 Eine längliche, zweilagige Platine (120 × 32 mm, vier M3-Löcher). Darauf sitzen ESP32 D1 mini, DFPlayer Mini und BME280, dazu kommen Anschlüsse für alles, was die Firmware unterstützt:
 
-- Strom von einer **USB-C-Buchse** am Gehäuse (Schraubklemme, die USB-C-Widerstände sind auf der Platine)
+- **5-V-Eingang** (Schraubklemme) für eine USB-C-Buchse am Gehäuse oder ein 5-V-Netzteil
 - **Lautsprecher** (Schraubklemme)
 - **LED-Streifen:** Sammelschiene mit 6 × +5V und 6 × GND zum Einspeisen an mehreren Stellen, daneben der DATA-Pin
 - **Lichtsensor LDR** für die automatische Helligkeit
 - **I2C** für einen BH1750-Lichtsensor oder einen abgesetzten BME280
 - **drei Taster** (Ein/Aus, Modus, Geschwindigkeit)
 
-Links sitzen die Klemmen für USB-C und Lautsprecher, daneben der ESP32 D1 mini quer zur Platine (die Antenne ragt oben über den Rand), dann die LED-Anschlüsse, der DFPlayer und rechts die Anschlüsse für I2C, Taster, LDR und BME280. Alle Module werden gesteckt. Gelötet werden nur Buchsenleisten, Klemmen, Stiftleisten, fünf Widerstände und ein Elko.
+Links sitzen die Klemmen für den 5-V-Eingang und den Lautsprecher, daneben der ESP32 D1 mini quer zur Platine (die Antenne ragt oben über den Rand), dann die LED-Anschlüsse, der DFPlayer und rechts die Anschlüsse für I2C, Taster, LDR und BME280. Alle Module werden gesteckt. Gelötet werden nur Buchsenleisten, Klemmen, Stiftleisten, drei Widerstände und ein Elko.
 
 <img src="platine/oben.png" alt="Platine Oberseite" width="760"/>
 
@@ -31,7 +31,7 @@ Links sitzen die Klemmen für USB-C und Lautsprecher, daneben der ESP32 D1 mini 
 
 1. Auf [aisler.net](https://aisler.net) die Datei **`wortuhr-platine.kicad_pcb`** in das Upload-Feld ziehen. Aisler liest KiCad-Dateien direkt; Gerber-Dateien braucht es nicht.
 2. Aisler zeigt eine Vorschau. Sie sollte aussehen wie die Bilder oben.
-3. Fertigung **„Beautiful Boards“** wählen: 2 Lagen, 1,6 mm, Standard-Einstellungen. Die Leiterbahnen (Signale 0,3 mm, Strom 1,2 mm) und Abstände (≥ 0,2 mm) liegen über den Mindestwerten.
+3. Für eine **schwarze Platine** im Checkout **„Beautiful Boards+“** wählen und als Farbe Schwarz einstellen (die normalen „Beautiful Boards“ gibt es nur in einer Farbe). 2 Lagen, 1,6 mm, sonst Standard-Einstellungen. Die Leiterbahnen (Signale 0,3 mm, Strom 1,2 mm) und Abstände (≥ 0,2 mm) liegen über den Mindestwerten.
 4. In den Warenkorb legen und bestellen. Aisler fertigt meist drei Platinen pro Bestellung.
 
 Andere Hersteller (JLCPCB, PCBWay …) nehmen die `wortuhr-platine-gerber.zip`.
@@ -54,9 +54,8 @@ Andere Hersteller (JLCPCB, PCBWay …) nehmen die `wortuhr-platine-gerber.zip`.
 | R1 | 3,9 Ω, 0,25–0,6 W, Metallschicht | in der Lautsprecherleitung |
 | R2 | 220 Ω, 0,25 W | in der BUSY-Leitung |
 | R3 | 10 kΩ, 0,25 W | Spannungsteiler für den LDR |
-| R4, R5 | 5,1 kΩ, 0,25 W | CC1/CC2 für die USB-C-Buchse |
 | C1 | Elko 220 µF, ≥ 10 V, Ø 6,3 mm, RM 2,5 mm | auf die Polung achten: + ist das eckige Lötauge |
-| J4 | Schraubklemme 4-polig, RM 3,5 mm (z. B. Phoenix PT 1,5/4-3,5-H) | USB-C-Buchse: 5V, GND, CC1, CC2 |
+| J4 | Schraubklemme 2-polig, RM 3,5 mm (z. B. Phoenix PT 1,5/2-3,5-H) | 5-V-Eingang: +5V, GND |
 | J3 | Schraubklemme 2-polig, RM 3,5 mm (z. B. Phoenix PT 1,5/2-3,5-H) | Lautsprecher |
 | J2 | Stiftleiste 2×6, RM 2,54 mm | Sammelschiene LED: obere Reihe GND, untere Reihe +5V |
 | J1 | Stiftleiste 1×1 | DATA des LED-Streifens |
@@ -69,7 +68,9 @@ R1 und R2 liegen unter dem DFPlayer. Sie werden zuerst eingelötet, danach die B
 
 ## Anschlüsse
 
-**USB-C-Buchse (J4):** Eine USB-C-Einbaubuchse am Gehäuse mit vier Drähten an J4 anschließen: VBUS → 5V, GND → GND, CC1 → CC1, CC2 → CC2. R4 und R5 sagen dem Netzteil, dass es 5 V liefern soll. Hat dein Buchsen-Platinchen die 5,1-kΩ-Widerstände schon drauf (meist steht dann nur V und G dran), schließt du nur 5V und GND an.
+**5-V-Eingang (J4):** Rot an +5V, Schwarz an GND. Zwei Möglichkeiten für USB-C:
+- **2-polige USB-C-Einbaubuchse** (Panelmontage, mit roten/schwarzen Litzen): sitzt sauber im Gehäuse. Damit sie auch mit einem USB-C-auf-USB-C-Kabel Strom bekommt, braucht sie innen zwei 5,1-kΩ-Widerstände an CC. Bei billigen Buchsen fehlen die manchmal; dann liefert das Netzteil nur mit einem USB-A-auf-C-Kabel. Vor dem Einbau mit einem C-auf-C-Kabel und einem Multimeter prüfen, ob 5 V ankommen.
+- **USB-C-PD-Triggerplatine** (mit DIP-Schalter und Schraubklemme): funktioniert mit jedem USB-C-Netzteil und Kabel. **Die DIP-Schalter unbedingt auf 5 V stellen und vor dem Anschließen nachmessen!** Bei 9, 12, 15 oder 20 V gehen ESP, DFPlayer und LEDs sofort kaputt. Die Schalter danach am besten mit einem Tropfen Kleber oder Klebeband sichern.
 Ein USB-C-Netzteil liefert ohne Schnellladeprotokoll höchstens 3 A. Das reicht für eine Wortuhr, weil nur die Wörter leuchten. Bei voller Helligkeit in Weiß können 114 LEDs mehr ziehen. Dann die Helligkeit begrenzen oder ein 5-V-Netzteil mit mehr Strom an J4 (5V/GND) anschließen.
 
 **LED-Streifen (J1, J2):** DATA an J1. +5V und GND holst du von der Sammelschiene J2. Hat die Uhr mehrere Streifen oder Einspeisepunkte, nimmst du für jeden ein eigenes +5V/GND-Paar. Jeder Pin verträgt etwa 3 A.
@@ -82,4 +83,4 @@ Ein USB-C-Netzteil liefert ohne Schnellladeprotokoll höchstens 3 A. Das reicht 
 
 ## Strom
 
-Der LED-Strom fließt von der USB-C-Klemme links neben dem ESP hinunter und an der unteren Kante entlang zur Sammelschiene. Dort liegt oben eine breite +5V-Fläche und unten die Massefläche.
+Der LED-Strom fließt von der 5-V-Klemme links neben dem ESP hinunter und an der unteren Kante entlang zur Sammelschiene. Dort liegt oben eine breite +5V-Fläche und unten die Massefläche.
