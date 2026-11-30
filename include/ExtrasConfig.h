@@ -18,6 +18,10 @@
  *   DFPlayer BUSY     D0              GPIO 26
  *   I2C SDA           D2              GPIO 21  (SDA_PIN_ESP32 in Config.h)
  *   I2C SCL           D1              GPIO 22  (SCL_PIN_ESP32 in Config.h)
+ *   LDR (to 3V3)      A0              GPIO 36  (10k to GND)
+ *   Button on/off     D4              GPIO 16  (POWER_BUTTON_PIN, to GND)
+ *   Button mode       D6              GPIO 19  (MODE_BUTTON_PIN, to GND)
+ *   Button speed      D7              GPIO 23  (SPEED_BUTTON_PIN, to GND)
  *
  * The DFPlayer pins can also be changed later on the clock's web page
  * (Einstellungen -> Sound) without recompiling.

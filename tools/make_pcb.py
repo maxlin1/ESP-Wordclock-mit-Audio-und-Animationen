@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
 """
-Builds the KiCad board of the word clock controller (ESP32 D1 mini on a
-WeMos D1 mini socket, DFPlayer Mini, BME280, LED strip terminal).
-
-Same circuit as the board this fork was developed on (hardware.kicad_sch of
-Max), plus a terminal for the speaker.
+Builds the KiCad board of the word clock controller: 120 x 32 mm with an
+ESP32 D1 mini (on a WeMos D1 mini compatible socket), DFPlayer Mini, BME280,
+terminals for the USB-C power socket, the LED strip and the speaker, and
+connectors for an LDR, an I2C sensor (BH1750) and three buttons.
 
 Steps (needs KiCad 7+ with its Python module and Java for Freerouting):
 
     python3 tools/make_pcb.py place      # hardware/wortuhr-platine.kicad_pcb, unrouted
     java -jar freerouting.jar -de hardware/wortuhr-platine.dsn \
          -do hardware/wortuhr-platine.ses -mp 30
-    python3 tools/make_pcb.py finish     # import routes, ground/5V planes, fill
+    python3 tools/make_pcb.py finish     # import routes, ground/5V planes, fill, DRC
+
+Freerouting is not deterministic: if the DRC report (hardware/drc.rpt) lists
+unconnected pads, simply run the three steps again.
 
 Then check it with  kicad-cli pcb drc hardware/wortuhr-platine.kicad_pcb
 """
@@ -30,7 +32,7 @@ SES = os.path.join(HW, "wortuhr-platine.ses")
 STD = "/usr/share/kicad/footprints"
 OWN = os.path.join(HW, "Wordclock.pretty")
 
-W, H = 62.5, 52.0  # board outline in mm
+W, H = 120.0, 32.0  # board outline in mm: long and narrow
 
 mm = pcbnew.FromMM
 
@@ -44,32 +46,51 @@ def pt(x, y):
     return pcbnew.VECTOR2I(mm(x + OX), mm(y + OY))
 
 
+RES = (f"{STD}/Resistor_THT.pretty", "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal")
+TB = f"{STD}/TerminalBlock_Phoenix.pretty"
+HDR = f"{STD}/Connector_PinHeader_2.54mm.pretty"
+SOCK = f"{STD}/Connector_PinSocket_2.54mm.pretty"
+HOLE = (f"{STD}/MountingHole.pretty", "MountingHole_3.2mm_M3")
+
 # reference, library, footprint, x, y, rotation, value
 PARTS = [
-    ("U1", OWN, "ESP32_D1_mini_Socket", 10.6, 4, 0, "ESP32 D1 mini"),
-    ("IC1", OWN, "DFPlayer_Mini_Socket", 41.5, 9, 0, "DFPlayer Mini"),
-    ("R2", f"{STD}/Resistor_THT.pretty", "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", 44, 13.5, 0, "220"),
-    ("R1", f"{STD}/Resistor_THT.pretty", "R_Axial_DIN0207_L6.3mm_D2.5mm_P10.16mm_Horizontal", 44, 21.5, 0, "3R9"),
-    ("C1", f"{STD}/Capacitor_THT.pretty", "CP_Radial_D6.3mm_P2.50mm", 40.5, 38, 0, "220uF"),
-    ("U2", f"{STD}/Connector_PinSocket_2.54mm.pretty", "PinSocket_1x04_P2.54mm_Vertical", 43.5, 31.5, 90, "BME280"),
-    ("J1", f"{STD}/TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal", 10.1, 47, 0, "LED"),
-    ("J2", f"{STD}/Connector_PinHeader_2.54mm.pretty", "PinHeader_2x08_P2.54mm_Vertical", 25.5, 48.04, 90, "5V/GND"),
-    ("J3", f"{STD}/TerminalBlock_Phoenix.pretty", "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", 57.5, 42, 90, "Speaker"),
-    ("H1", f"{STD}/MountingHole.pretty", "MountingHole_3.2mm_M3", 3.5, 3.5, 0, "M3"),
-    ("H2", f"{STD}/MountingHole.pretty", "MountingHole_3.2mm_M3", W - 3.5, 3.5, 0, "M3"),
-    ("H3", f"{STD}/MountingHole.pretty", "MountingHole_3.2mm_M3", 3.5, H - 3.5, 0, "M3"),
-    ("H4", f"{STD}/MountingHole.pretty", "MountingHole_3.2mm_M3", W - 3.5, H - 3.5, 0, "M3"),
+    # ESP32 D1 mini lying along the board, antenna over the left edge
+    ("U1", OWN, "ESP32_D1_mini_Socket", 3.0, 27.43, 90, "ESP32 D1 mini"),
+    # DFPlayer with the microSD slot towards the top edge
+    ("IC1", OWN, "DFPlayer_Mini_Socket", 32.9, 26.0, 90, "DFPlayer Mini"),
+    ("R2", *RES, 37.5, 21.5, 90, "220"),
+    ("R1", *RES, 45.5, 21.5, 90, "3R9"),
+    ("C1", f"{STD}/Capacitor_THT.pretty", "CP_Radial_D6.3mm_P2.50mm", 58.5, 16.0, 0, "220uF"),
+    ("R4", *RES, 66.0, 14.0, 0, "5k1"),
+    ("R5", *RES, 66.0, 18.0, 0, "5k1"),
+    ("R3", *RES, 84.0, 16.0, 0, "10k"),
+    # bottom edge: power in from the USB-C socket, LED strip, distribution
+    ("J4", TB, "TerminalBlock_Phoenix_MKDS-1,5-4-5.08_1x04_P5.08mm_Horizontal", 61.6, 26.6, 0, "USB-C"),
+    ("J1", TB, "TerminalBlock_Phoenix_MKDS-1,5-3-5.08_1x03_P5.08mm_Horizontal", 84.0, 26.6, 0, "LED"),
+    ("J2", HDR, "PinHeader_2x06_P2.54mm_Vertical", 99.1, 27.4, 90, "5V/GND"),
+    # top edge: speaker, I2C, buttons, LDR, BME280
+    ("J3", TB, "TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal", 66.6, 5.4, 180, "Speaker"),
+    ("J6", HDR, "PinHeader_1x04_P2.54mm_Vertical", 73.0, 3.2, 90, "I2C"),
+    ("J7", HDR, "PinHeader_1x04_P2.54mm_Vertical", 85.0, 3.2, 90, "Taster"),
+    ("J5", HDR, "PinHeader_1x02_P2.54mm_Vertical", 97.0, 3.2, 90, "LDR"),
+    ("U2", SOCK, "PinSocket_1x04_P2.54mm_Vertical", 104.0, 3.2, 90, "BME280"),
+    ("H2", *HOLE, 55.0, 3.5, 0, "M3"),
+    ("H3", *HOLE, 55.0, 28.5, 0, "M3"),
+    ("H4", *HOLE, 117.0, 3.5, 0, "M3"),
+    ("H5", *HOLE, 117.0, 28.5, 0, "M3"),
 ]
 
 # net -> list of (reference, pad)
 NETS = {
-    "+5V": [("U1", "9"), ("IC1", "1"), ("U2", "1"), ("J1", "1"), ("C1", "1")]
-    + [("J2", str(n)) for n in range(1, 16, 2)],
-    "GND": [("U1", "10"), ("IC1", "7"), ("IC1", "10"), ("U2", "2"), ("J1", "2"), ("C1", "2")]
-    + [("J2", str(n)) for n in range(2, 17, 2)],
+    "+5V": [("U1", "9"), ("IC1", "1"), ("U2", "1"), ("J1", "1"), ("C1", "1"), ("J4", "1")]
+    + [("J2", str(n)) for n in range(1, 12, 2)],
+    "GND": [("U1", "10"), ("IC1", "7"), ("IC1", "10"), ("U2", "2"), ("J1", "2"), ("C1", "2"),
+            ("J4", "2"), ("R3", "2"), ("R4", "2"), ("R5", "2"), ("J6", "2"), ("J7", "1")]
+    + [("J2", str(n)) for n in range(2, 13, 2)],
+    "+3V3": [("U1", "8"), ("J5", "1"), ("J6", "1")],
     "LED_DATA": [("U1", "7"), ("J1", "3")],          # D8 / GPIO 5
-    "SCL": [("U1", "14"), ("U2", "3")],              # D1 / GPIO 22
-    "SDA": [("U1", "13"), ("U2", "4")],              # D2 / GPIO 21
+    "SCL": [("U1", "14"), ("U2", "3"), ("J6", "3")],  # D1 / GPIO 22
+    "SDA": [("U1", "13"), ("U2", "4"), ("J6", "4")],  # D2 / GPIO 21
     "DF_RX": [("U1", "4"), ("IC1", "2")],            # D5 / GPIO 18 -> DFPlayer RX
     "DF_TX": [("U1", "12"), ("IC1", "3")],           # D3 / GPIO 17 <- DFPlayer TX
     "BUSY": [("IC1", "16"), ("R2", "1")],
@@ -77,40 +98,65 @@ NETS = {
     "SPK1": [("IC1", "8"), ("R1", "1")],
     "SPK_P": [("R1", "2"), ("J3", "1")],
     "SPK2": [("IC1", "6"), ("J3", "2")],
+    "LDR": [("U1", "2"), ("J5", "2"), ("R3", "1")],   # A0 / GPIO 36, LDR to 3V3, 10k to GND
+    "CC1": [("J4", "3"), ("R4", "1")],               # 5.1k: USB-C charger delivers 5 V
+    "CC2": [("J4", "4"), ("R5", "1")],
+    "BTN_POWER": [("U1", "11"), ("J7", "2")],        # D4 / GPIO 16
+    "BTN_MODE": [("U1", "5"), ("J7", "3")],          # D6 / GPIO 19
+    "BTN_SPEED": [("U1", "6"), ("J7", "4")],         # D7 / GPIO 23
 }
 POWER = ("+5V", "GND")
 SPEAKER = ("SPK1", "SPK_P", "SPK2")
 
 # silkscreen labels: text, x, y, size, rotation
 LABELS = [
-    ("LED-Streifen", 15.18, 39.0, 0.9, 0),
-    ("+5V", 10.1, 40.7, 0.9, 0), ("GND", 15.18, 40.7, 0.9, 0), ("DATA", 20.26, 40.7, 0.9, 0),
-    ("GND", 46.7, 45.5, 0.8, 0), ("+5V", 46.7, 48.04, 0.8, 0),
-    ("Verteiler +5V / GND", 34.4, 50.9, 0.9, 0),
-    ("VIN", 43.5, 29.5, 0.8, 0), ("GND", 46.04, 29.5, 0.8, 0),
-    ("SCL", 48.58, 29.5, 0.8, 0), ("SDA", 51.12, 29.5, 0.8, 0),
-    ("BME280", 41.2, 31.5, 0.8, 90),
-    ("Lautsprecher", 57.5, 32.6, 0.8, 0),
-    ("ESP32 D1 mini  (USB unten)", 22.03, 29.0, 1.0, 0),
-    ("Antenne steht oben über", 22.03, 1.4, 0.8, 0),
-    ("Wortuhr mit Audio", 22.03, 32.4, 1.2, 0),
-    ("github.com/maxlin1", 22.03, 34.5, 0.8, 0),
+    ("ESP32 D1 mini  -  USB rechts", 13.5, 11.3, 1.0, 0),
+    ("Antenne steht links über", 13.5, 20.7, 0.8, 0),
+    ("USB-C Eingang", 74.0, 12.0, 0.9, 0),
+    ("5V", 61.6, 20.3, 0.8, 0), ("GND", 66.68, 20.3, 0.8, 0),
+    ("CC1", 71.76, 20.3, 0.8, 0), ("CC2", 76.84, 20.3, 0.8, 0),
+    ("LED-Streifen", 89.08, 18.6, 0.9, 0),
+    ("+5V", 84.0, 20.3, 0.8, 0), ("GND", 89.08, 20.3, 0.8, 0), ("DATA", 94.16, 20.3, 0.8, 0),
+    ("GND oben / +5V unten", 105.45, 22.8, 0.8, 0),
+    ("Lautsprecher", 61.5, 12.0, 0.8, 0),
+    ("3V3", 73.0, 6.5, 0.8, 90), ("GND", 75.54, 6.5, 0.8, 90), ("SCL", 78.08, 6.5, 0.8, 90), ("SDA", 80.62, 6.5, 0.8, 90),
+    ("I2C", 76.81, 9.0, 0.9, 0),
+    ("GND", 85.0, 6.5, 0.8, 90), ("PWR", 87.54, 6.5, 0.8, 90), ("MOD", 90.08, 6.5, 0.8, 90), ("SPD", 92.62, 6.5, 0.8, 90),
+    ("Taster", 88.81, 9.0, 0.9, 0),
+    ("3V3", 97.0, 6.5, 0.8, 90), ("A0", 99.54, 6.5, 0.8, 90),
+    ("LDR", 98.27, 9.0, 0.9, 0),
+    ("VIN", 104.0, 6.5, 0.8, 90), ("GND", 106.54, 6.5, 0.8, 90), ("SCL", 109.08, 6.5, 0.8, 90), ("SDA", 111.62, 6.5, 0.8, 90),
+    ("BME280", 107.81, 9.0, 0.9, 0),
+    ("microSD", 41.8, 5.8, 0.8, 0),
+    ("Wortuhr mit Audio", 107.5, 13.0, 1.2, 0),
+    ("github.com/maxlin1", 107.5, 15.6, 0.8, 0),
 ]
 
-# Bodies of the plugged-in modules (x0, y0, x1, y1 in mm). They are bigger
-# than their pin headers; drawn on Dwgs.User and checked for clearance.
+# Bodies of the plugged-in modules and tall parts (x0, y0, x1, y1 in mm).
+# The modules are bigger than their pin headers; drawn on Dwgs.User and
+# checked for clearance.
 BODIES = {
-    # ESP32 D1 mini 31.4 x 39 mm, antenna above the board edge
-    "ESP32 D1 mini": (10.6 - 4.27, 4 - 12.5, 10.6 + 27.13, 4 + 26.5),
+    # ESP32 D1 mini 31.4 x 39 mm, antenna over the left board edge
+    "ESP32 D1 mini": (3.0 - 12.5, 27.43 - 27.13, 3.0 + 26.5, 27.43 + 4.27),
     # DFPlayer Mini 20 x 20 mm around its pins
-    "DFPlayer Mini": (41.5 - 1.11, 9 - 1.11, 41.5 + 18.89, 9 + 18.89),
+    "DFPlayer Mini": (32.9 - 1.11, 26.0 - 18.89, 32.9 + 18.89, 26.0 + 1.11),
     # BME280 board standing upright in its socket, about 10.5 mm wide
-    "BME280": (43.5 + 3.81 - 5.25, 31.5 - 1.3, 43.5 + 3.81 + 5.25, 31.5 + 1.3),
+    "BME280": (107.81 - 5.25, 3.2 - 1.3, 107.81 + 5.25, 3.2 + 1.3),
     # electrolytic capacitor, 6.3 mm diameter
-    "C1": (40.5 + 1.25 - 3.4, 38 - 3.4, 40.5 + 1.25 + 3.4, 38 + 3.4),
+    "C1": (59.75 - 3.4, 16.0 - 3.4, 59.75 + 3.4, 16.0 + 3.4),
+}
+TALL = {
+    "J4": (61.6 - 2.54, 26.6 - 5.2, 61.6 + 3 * 5.08 + 2.54, 26.6 + 4.6),
+    "J1": (84.0 - 2.54, 26.6 - 5.2, 84.0 + 2 * 5.08 + 2.54, 26.6 + 4.6),
+    "J2": (99.1 - 1.27, 27.4 - 2.54 - 1.27, 99.1 + 5 * 2.54 + 1.27, 27.4 + 1.27),
+    "J3": (66.6 - 5.08 - 2.54, 5.4 - 4.6, 66.6 + 2.54, 5.4 + 5.2),
+    "J6": (73.0 - 1.27, 3.2 - 1.27, 73.0 + 3 * 2.54 + 1.27, 3.2 + 1.27),
+    "J7": (85.0 - 1.27, 3.2 - 1.27, 85.0 + 3 * 2.54 + 1.27, 3.2 + 1.27),
+    "J5": (97.0 - 1.27, 3.2 - 1.27, 97.0 + 2.54 + 1.27, 3.2 + 1.27),
 }
 MIN_GAP = 1.5
-STRIP_TOP = 43.0  # top edge of the 5 V plane
+# the 5 V plane on the top side covers the power strip along the bottom edge
+STRIP = (57.0, 21.0)  # left, top
 
 
 def write_project():
@@ -125,7 +171,7 @@ def write_project():
         "meta": {"filename": os.path.basename(PRO), "version": 1},
         "net_settings": {
             "classes": [
-                {"name": "Default", "clearance": 0.25, "track_width": 0.4,
+                {"name": "Default", "clearance": 0.2, "track_width": 0.3,
                  "via_diameter": 0.8, "via_drill": 0.4, "diff_pair_gap": 0.25,
                  "diff_pair_width": 0.2, "diff_pair_via_gap": 0.25,
                  "microvia_diameter": 0.3, "microvia_drill": 0.1,
@@ -161,10 +207,7 @@ def write_project():
 def check_bodies():
     """The module bodies must not touch each other or the terminals."""
     boxes = dict(BODIES)
-    # terminal blocks and the 2x8 header are tall as well
-    boxes["J1"] = (10.1 - 2.54, 47 - 5.2, 10.1 + 12.7, 47 + 4.6)
-    boxes["J2"] = (25.5 - 1.27, 48.04 - 2.54 - 1.27, 25.5 + 17.78 + 1.27, 48.04 + 1.27)
-    boxes["J3"] = (57.5 - 5.2, 42 - 5.08 - 2.54, 57.5 + 4.6, 42 + 2.54)
+    boxes.update(TALL)
     names = list(boxes)
     bad = False
     for i, a in enumerate(names):
@@ -174,7 +217,7 @@ def check_bodies():
             gx = max(bx0 - ax1, ax0 - bx1)
             gy = max(by0 - ay1, ay0 - by1)
             gap = max(gx, gy)
-            if gap < (1.0 if {a, b} == {"J1", "J2"} else MIN_GAP):
+            if gap < (0.5 if a in TALL and b in TALL else MIN_GAP):
                 print(f"  too close: {a} / {b}: {gap:.2f} mm")
                 bad = True
     print("bodies: ok" if not bad else "bodies: CHECK")
@@ -209,8 +252,32 @@ def place():
         fp.Reference().SetTextSize(pcbnew.VECTOR2I(mm(0.8), mm(0.8)))
         fp.Reference().SetTextThickness(mm(0.12))
         fp.Value().SetVisible(False)
-    fps["C1"].Reference().SetPosition(pt(36.3, 38))
-    for ref in ("H1", "H2", "H3", "H4", "J1", "J2", "J3", "U2"):
+    fps["C1"].Reference().SetPosition(pt(54.2, 16.0))
+    # resistor names inside their bodies
+    for ref in ("R1", "R2", "R3", "R4", "R5"):
+        fp = fps[ref]
+        a, b = [p_.GetPosition() for p_ in fp.Pads()]
+        fp.Reference().SetPosition(pcbnew.VECTOR2I((a.x + b.x) // 2, (a.y + b.y) // 2))
+    # mounting holes: only the hole matters, the screw heads clear the modules
+    for ref in ("H2", "H3", "H4", "H5"):
+        for item in list(fps[ref].GraphicalItems()):
+            if item.GetLayer() == pcbnew.F_CrtYd:
+                fps[ref].Remove(item)
+    # keep traces 0.7 mm away from the board edge
+    k = 0.7
+    for x0, y0, x1, y1 in [(0, 0, W, k), (0, H - k, W, H), (0, 0, k, H), (W - k, 0, W, H)]:
+        z = pcbnew.ZONE(board)
+        z.SetIsRuleArea(True)
+        z.SetDoNotAllowTracks(True); z.SetDoNotAllowVias(True)
+        z.SetDoNotAllowPads(False); z.SetDoNotAllowFootprints(False)
+        z.SetDoNotAllowCopperPour(False)
+        cu = pcbnew.LSET(); cu.AddLayer(pcbnew.F_Cu); cu.AddLayer(pcbnew.B_Cu)
+        z.SetLayerSet(cu)
+        ol = z.Outline(); ol.NewOutline()
+        for x, y in [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]:
+            ol.Append(mm(x + OX), mm(y + OY))
+        board.Add(z)
+    for ref in ("H2", "H3", "H4", "H5", "J1", "J2", "J3", "J4", "J5", "J6", "J7", "U2"):
         fps[ref].Reference().SetVisible(False)
 
     # outline with rounded corners
@@ -327,11 +394,6 @@ def import_ses(board, path):
             layer, width = layers[path_[1]], int(float(path_[2]) * scale)
             xy = [float(v) for v in path_[3:]]
             pts = [(int(xy[i] * scale), int(-xy[i + 1] * scale)) for i in range(0, len(xy), 2)]
-            # no GND traces on the top side of the LED power strip: they
-            # would cut the 5 V plane (GND has the whole bottom side there)
-            if net[1] == "GND" and layer == pcbnew.F_Cu and \
-                    max(y for _, y in pts) > mm(STRIP_TOP + OY):
-                continue
             for (x1, y1), (x2, y2) in zip(pts, pts[1:]):
                 t = pcbnew.PCB_TRACK(board)
                 t.SetStart(pcbnew.VECTOR2I(x1, y1)); t.SetEnd(pcbnew.VECTOR2I(x2, y2))
@@ -357,12 +419,12 @@ def finish():
     e = 0.3
     full = [(e, e), (W - e, e), (W - e, H - e), (e, H - e)]
     # GND plane on the bottom, 5 V plane on the top along the power strip
-    # between the LED terminal and the distribution header (LED current).
+    # between USB-C input, LED terminal and distribution header (LED current).
     add_zone(board, "GND", pcbnew.B_Cu, full)
-    add_zone(board, "+5V", pcbnew.F_Cu, [(e, STRIP_TOP), (45.2, STRIP_TOP), (45.2, H - e), (e, H - e)])
+    add_zone(board, "+5V", pcbnew.F_Cu, [STRIP, (W - e, STRIP[1]), (W - e, H - e), (STRIP[0], H - e)])
     for fp in board.GetFootprints():
         for pad in fp.Pads():
-            if pad.GetNetname() == "GND" and fp.GetReference() not in ("J1", "J2"):
+            if pad.GetNetname() == "GND" and fp.GetReference() not in ("J1", "J2", "J4"):
                 pad.SetZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     pcbnew.ZONE_FILLER(board).Fill(board.Zones())
     board.Save(PCB)

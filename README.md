@@ -97,7 +97,7 @@ Manfreds Original-Platine (`Platine_Plan_Wortuhr_mp3.pdf`) hat dagegen 2,2 kΩ a
 - **LED-Kette**: 114 LEDs (110 Buchstaben + 4 Minuten-LEDs). Die Minuten-LEDs sind die ersten 4 LEDs der Kette, danach folgen die Buchstaben in Schlangenlinie von oben links (`MINUTE_LEDS_FIRST` in `include/ExtrasConfig.h`).
 - Alle Pins lassen sich später in der Weboberfläche ändern (Einstellungen → Hardware-Pins bzw. Sound).
 - Das Schaltbild wird mit `python3 tools/draw_wiring.py` erzeugt.
-- **Eigene Platine:** Ein fertiges Layout (62,5 × 52 mm) zum Bestellen, z. B. bei Aisler, mit Stückliste und Bestückungshinweisen: **[docs/PLATINE.md](docs/PLATINE.md)**.
+- **Eigene Platine:** Ein fertiges Layout (120 × 32 mm, mit USB-C-Anschluss, LDR, I2C und Tastern) zum Bestellen, z. B. bei Aisler, mit Stückliste und Bestückungshinweisen: **[docs/PLATINE.md](docs/PLATINE.md)**.
 
 ## Layouts und Sounds
 

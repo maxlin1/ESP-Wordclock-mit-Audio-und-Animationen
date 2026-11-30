@@ -1,19 +1,28 @@
 # Platine für die Wortuhr mit Audio
 
-Eine kleine zweilagige Platine (62,5 × 52 mm, vier M3-Löcher) für ESP32 D1 mini, DFPlayer Mini, BME280 und den LED-Streifen. Die Schaltung entspricht dem [Schaltbild in der README](../README.md#hardware-und-schaltbild), dazu kommt eine Schraubklemme für den Lautsprecher. Alle Module werden gesteckt, gelötet werden nur Buchsenleisten, Klemmen und drei Bauteile.
+Eine längliche, zweilagige Platine (120 × 32 mm, vier M3-Löcher). Darauf sitzen ESP32 D1 mini, DFPlayer Mini und BME280, dazu kommen Anschlüsse für alles, was die Firmware unterstützt:
 
-| Oberseite | Unterseite |
-|---|---|
-| <img src="platine/oben.png" alt="Platine Oberseite" width="420"/> | <img src="platine/unten.png" alt="Platine Unterseite" width="420"/> |
+- Strom von einer **USB-C-Buchse** am Gehäuse (Schraubklemme, die USB-C-Widerstände sind auf der Platine)
+- **LED-Streifen** (Schraubklemme) und ein Verteiler, um die Streifen an mehreren Stellen einzuspeisen
+- **Lautsprecher** (Schraubklemme)
+- **Lichtsensor LDR** für die automatische Helligkeit
+- **I2C** für einen BH1750-Lichtsensor oder einen abgesetzten BME280
+- **drei Taster** (Ein/Aus, Modus, Geschwindigkeit)
 
-**Platz für die Module:** Die Module sind größer als ihre Stiftleisten. Die grauen Rahmen zeigen, wie viel Fläche sie einnehmen. Angenommen sind folgende Maße: ESP32 D1 mini 31,4 × 39 mm, DFPlayer 20 × 20 mm, BME280 etwa 10,5 mm breit, senkrecht gesteckt. Zwischen den Modulen bleiben mindestens 1,5 mm frei. `tools/make_pcb.py` prüft das bei jedem Neuerzeugen.
+Alle Module werden gesteckt. Gelötet werden nur Buchsenleisten, Klemmen, Stiftleisten, fünf Widerstände und ein Elko.
 
-<img src="platine/mit-modulen.png" alt="Platine mit den Umrissen der Module" width="520"/>
+<img src="platine/oben.png" alt="Platine Oberseite" width="760"/>
+
+<img src="platine/unten.png" alt="Platine Unterseite" width="760"/>
+
+**Platz für die Module:** Die Module sind größer als ihre Stiftleisten. Die grauen Rahmen zeigen, wie viel Fläche sie einnehmen. Angenommen sind folgende Maße: ESP32 D1 mini 31,4 × 39 mm, DFPlayer 20 × 20 mm, BME280 etwa 10,5 mm breit, senkrecht gesteckt. Zwischen Modulen und hohen Teilen bleiben mindestens 1,5 mm frei. `tools/make_pcb.py` prüft das bei jedem Neuerzeugen. Der ESP liegt längs, seine Antenne ragt links über den Rand (gut für den WLAN-Empfang).
+
+<img src="platine/mit-modulen.png" alt="Platine mit den Umrissen der Module" width="760"/>
 
 **Dateien**
 - [`hardware/wortuhr-platine.kicad_pcb`](../hardware/wortuhr-platine.kicad_pcb) – das Layout (KiCad 7, lässt sich in KiCad 7–9 öffnen)
 - [`hardware/wortuhr-platine-gerber.zip`](../hardware/wortuhr-platine-gerber.zip) – Gerber- und Bohrdaten für Hersteller, die keine KiCad-Dateien annehmen
-- [`docs/platine/papiertest-1zu1.pdf`](platine/papiertest-1zu1.pdf) – Oberseite im Maßstab 1:1 zum Ausdrucken
+- [`docs/platine/papiertest-1zu1.pdf`](platine/papiertest-1zu1.pdf) – Oberseite mit den Modul-Umrissen im Maßstab 1:1 zum Ausdrucken
 - `tools/make_pcb.py` – erzeugt das Layout neu (Platzierung, Freerouting, Masseflächen)
 
 > **Ungetestet:** Diese Platine wurde noch nicht gefertigt. Die Prüfung in KiCad (DRC) läuft fehlerfrei durch und alle Verbindungen sind vorhanden. Mach vor der Bestellung trotzdem den Papiertest unten.
@@ -22,17 +31,17 @@ Eine kleine zweilagige Platine (62,5 × 52 mm, vier M3-Löcher) für ESP32 D1 mi
 
 1. Auf [aisler.net](https://aisler.net) die Datei **`wortuhr-platine.kicad_pcb`** in das Upload-Feld ziehen. Aisler liest KiCad-Dateien direkt; Gerber-Dateien braucht es nicht.
 2. Aisler zeigt eine Vorschau. Sie sollte aussehen wie die Bilder oben.
-3. Fertigung **„Beautiful Boards“** wählen: 2 Lagen, 1,6 mm, Standard-Einstellungen. Die Leiterbahnen (0,4 mm, Strom 1,2 mm) und Abstände (≥ 0,25 mm) liegen weit über den Mindestwerten.
+3. Fertigung **„Beautiful Boards“** wählen: 2 Lagen, 1,6 mm, Standard-Einstellungen. Die Leiterbahnen (Signale 0,3 mm, Strom 1,2 mm) und Abstände (≥ 0,2 mm) liegen über den Mindestwerten.
 4. In den Warenkorb legen und bestellen. Aisler fertigt meist drei Platinen pro Bestellung.
 
 Andere Hersteller (JLCPCB, PCBWay …) nehmen die `wortuhr-platine-gerber.zip`.
 
 ## Papiertest vor der Bestellung
 
-`docs/platine/papiertest-1zu1.pdf` **in Originalgröße** drucken (Druckdialog: „Tatsächliche Größe“ bzw. 100 %, nicht „An Seite anpassen“). Die Platine muss 62,5 mm breit sein. Die grauen Rahmen auf dem Ausdruck sind die Umrisse der Module. Leg die echten Teile auf das Papier:
+`docs/platine/papiertest-1zu1.pdf` **in Originalgröße** drucken (Druckdialog: „Tatsächliche Größe“ bzw. 100 %, nicht „An Seite anpassen“). Die Platine muss 120 mm lang sein. Die grauen Rahmen auf dem Ausdruck sind die Umrisse der Module. Leg die echten Teile auf das Papier:
 
-- **DFPlayer Mini:** Die beiden Stiftreihen liegen 17,78 mm auseinander und müssen auf die Lötaugen von IC1 passen. Der Kartenschlitz zeigt zur rechten Kante („SD >“).
-- **ESP32 D1 mini:** Das Modul darf nicht über seinen Rahmen hinausragen. Ist deins größer als 31,4 × 39 mm, gib mir die Maße, dann rücke ich den DFPlayer weiter weg. Die inneren Stiftreihen sitzen auf den mit RST/TX und 3V3/5V beschrifteten Löchern. Antenne oben (steht über den Rand hinaus), USB unten. Für die äußeren Reihen und die zwei untersten inneren Pins gibt es freie Löcher, damit dort angelötete Stifte nicht auf die Platine drücken. Diese Löcher sind nicht angeschlossen.
+- **ESP32 D1 mini:** Das Modul darf nicht über seinen Rahmen hinausragen (die Antenne darf links über den Rand). Ist deins größer als 31,4 × 39 mm, gib mir die Maße. Die inneren Stiftreihen sitzen auf den mit RST/3V3 und TX/GND/5V beschrifteten Löchern, USB zeigt nach rechts. Für die äußeren Reihen und die zwei letzten inneren Pins gibt es freie Löcher, damit dort angelötete Stifte nicht auf die Platine drücken. Diese Löcher sind nicht angeschlossen.
+- **DFPlayer Mini:** Die beiden Stiftreihen liegen 17,78 mm auseinander. Der Kartenschlitz zeigt zur oberen Kante („microSD“).
 - **BME280:** Pinfolge VIN, GND, SCL, SDA. Bei anderer Reihenfolge auf deinem Modul nicht einstecken!
 
 ## Stückliste
@@ -44,14 +53,31 @@ Andere Hersteller (JLCPCB, PCBWay …) nehmen die `wortuhr-platine-gerber.zip`.
 | U2 | BME280-Modul (4 Pins) + Buchsenleiste 1×4 | das Modul steht senkrecht |
 | R1 | 3,9 Ω, 0,25–0,6 W, Metallschicht | in der Lautsprecherleitung |
 | R2 | 220 Ω, 0,25 W | in der BUSY-Leitung |
+| R3 | 10 kΩ, 0,25 W | Spannungsteiler für den LDR |
+| R4, R5 | 5,1 kΩ, 0,25 W | CC1/CC2 für die USB-C-Buchse |
 | C1 | Elko 220 µF, ≥ 10 V, Ø 6,3 mm, RM 2,5 mm | auf die Polung achten: + ist das eckige Lötauge |
-| J1 | Schraubklemme 3-polig, RM 5,08 mm | LED-Streifen und Netzteil: +5V, GND, DATA |
-| J2 | Stiftleiste 2×8, RM 2,54 mm | Verteiler: obere Reihe GND, untere Reihe +5V |
+| J4 | Schraubklemme 4-polig, RM 5,08 mm | USB-C-Buchse: 5V, GND, CC1, CC2 |
+| J1 | Schraubklemme 3-polig, RM 5,08 mm | LED-Streifen: +5V, GND, DATA |
+| J2 | Stiftleiste 2×6, RM 2,54 mm | Verteiler: obere Reihe GND, untere Reihe +5V |
 | J3 | Schraubklemme 2-polig, RM 5,08 mm | Lautsprecher |
+| J5 | Stiftleiste 1×2 | LDR (z. B. GL5528) zwischen 3V3 und A0 |
+| J6 | Stiftleiste 1×4 | I2C: 3V3, GND, SCL, SDA |
+| J7 | Stiftleiste 1×4 | Taster: GND, PWR, MOD, SPD |
 | | 4 × Schraube M3 + Abstandshalter | |
 
-R1 und R2 liegen unter dem DFPlayer. Sie werden zuerst eingelötet, danach die Buchsenleisten.
+R1 und R2 liegen unter dem DFPlayer. Sie werden zuerst eingelötet, danach die Buchsenleisten. Was du nicht brauchst (LDR, I2C, Taster), lässt du einfach weg.
+
+## Anschlüsse
+
+**USB-C-Buchse (J4):** Eine USB-C-Einbaubuchse am Gehäuse mit vier Drähten an J4 anschließen: VBUS → 5V, GND → GND, CC1 → CC1, CC2 → CC2. R4 und R5 sagen dem Netzteil, dass es 5 V liefern soll. Hat dein Buchsen-Platinchen die 5,1-kΩ-Widerstände schon drauf (meist steht dann nur V und G dran), schließt du nur 5V und GND an.
+Ein USB-C-Netzteil liefert ohne Schnellladeprotokoll höchstens 3 A. Das reicht für eine Wortuhr, weil nur die Wörter leuchten. Bei voller Helligkeit in Weiß können 114 LEDs mehr ziehen. Dann die Helligkeit begrenzen oder ein 5-V-Netzteil mit mehr Strom an J4 (5V/GND) anschließen.
+
+**Taster (J7):** Jeder Taster kommt zwischen GND und seinen Pin, Widerstände braucht es nicht. Die Firmware nutzt D4 (Ein/Aus), D6 (Modus) und D7 (Geschwindigkeit). Bei einer bestehenden Uhr trägst du die Pins einmal in der Weboberfläche im Abschnitt „Hardware-Pins“ ein: Power-Taste 16, Mode-Taste 19, Speed-Taste 23. Neue Uhren und Uhren nach einem Werksreset haben sie schon voreingestellt.
+
+**LDR (J5):** Fotowiderstand zwischen 3V3 und A0. R3 (10 kΩ) ist der zweite Teil des Spannungsteilers. Die automatische Helligkeit schaltest du in der Weboberfläche ein.
+
+**I2C (J6):** Für einen BH1750-Lichtsensor (wird bevorzugt, wenn er gefunden wird) oder einen BME280 an einem Kabel. Am selben Bus hängt auch der BME280 auf der Platine.
 
 ## Strom
 
-Der LED-Strom (bis etwa 4 A bei 114 LEDs und voller Helligkeit) fließt nur zwischen J1 und J2. Dort liegen große Kupferflächen: +5V oben und GND auf der ganzen Unterseite. Wenn du die LEDs über J2 an mehreren Stellen einspeist, verteilt sich der Strom. Schließ das Netzteil an J1 an.
+Der LED-Strom fließt zwischen USB-C-Klemme, LED-Klemme und Verteiler entlang der unteren Kante. Dort liegt oben eine große +5V-Fläche und unten die Massefläche. Wenn du die LEDs über J2 an mehreren Stellen einspeist, verteilt sich der Strom.
