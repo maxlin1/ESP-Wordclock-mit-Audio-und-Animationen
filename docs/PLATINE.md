@@ -3,19 +3,19 @@
 Eine längliche, zweilagige Platine (120 × 32 mm, vier M3-Löcher). Darauf sitzen ESP32 D1 mini, DFPlayer Mini und BME280, dazu kommen Anschlüsse für alles, was die Firmware unterstützt:
 
 - Strom von einer **USB-C-Buchse** am Gehäuse (Schraubklemme, die USB-C-Widerstände sind auf der Platine)
-- **LED-Streifen** (Schraubklemme) und ein Verteiler, um die Streifen an mehreren Stellen einzuspeisen
 - **Lautsprecher** (Schraubklemme)
+- **LED-Streifen:** Sammelschiene mit 6 × +5V und 6 × GND zum Einspeisen an mehreren Stellen, daneben der DATA-Pin
 - **Lichtsensor LDR** für die automatische Helligkeit
 - **I2C** für einen BH1750-Lichtsensor oder einen abgesetzten BME280
 - **drei Taster** (Ein/Aus, Modus, Geschwindigkeit)
 
-Alle Module werden gesteckt. Gelötet werden nur Buchsenleisten, Klemmen, Stiftleisten, fünf Widerstände und ein Elko.
+Links sitzen die Klemmen für USB-C und Lautsprecher, daneben der ESP32 D1 mini quer zur Platine (die Antenne ragt oben über den Rand), dann die LED-Anschlüsse, der DFPlayer und rechts die Anschlüsse für I2C, Taster, LDR und BME280. Alle Module werden gesteckt. Gelötet werden nur Buchsenleisten, Klemmen, Stiftleisten, fünf Widerstände und ein Elko.
 
 <img src="platine/oben.png" alt="Platine Oberseite" width="760"/>
 
 <img src="platine/unten.png" alt="Platine Unterseite" width="760"/>
 
-**Platz für die Module:** Die Module sind größer als ihre Stiftleisten. Die grauen Rahmen zeigen, wie viel Fläche sie einnehmen. Angenommen sind folgende Maße: ESP32 D1 mini 31,4 × 39 mm, DFPlayer 20 × 20 mm, BME280 etwa 10,5 mm breit, senkrecht gesteckt. Zwischen Modulen und hohen Teilen bleiben mindestens 1,5 mm frei. `tools/make_pcb.py` prüft das bei jedem Neuerzeugen. Der ESP liegt längs, seine Antenne ragt links über den Rand (gut für den WLAN-Empfang).
+**Platz für die Module:** Die Module sind größer als ihre Stiftleisten. Die grauen Rahmen zeigen, wie viel Fläche sie einnehmen. Angenommen sind folgende Maße: ESP32 D1 mini 31,4 × 39 mm, DFPlayer 20 × 20 mm, BME280 etwa 10,5 mm breit, senkrecht gesteckt. Zwischen Modulen und hohen Teilen bleiben mindestens 1,5 mm frei. `tools/make_pcb.py` prüft das bei jedem Neuerzeugen. Die Antenne des ESP ragt oben über den Rand (gut für den WLAN-Empfang).
 
 <img src="platine/mit-modulen.png" alt="Platine mit den Umrissen der Module" width="760"/>
 
@@ -40,7 +40,7 @@ Andere Hersteller (JLCPCB, PCBWay …) nehmen die `wortuhr-platine-gerber.zip`.
 
 `docs/platine/papiertest-1zu1.pdf` **in Originalgröße** drucken (Druckdialog: „Tatsächliche Größe“ bzw. 100 %, nicht „An Seite anpassen“). Die Platine muss 120 mm lang sein. Die grauen Rahmen auf dem Ausdruck sind die Umrisse der Module. Leg die echten Teile auf das Papier:
 
-- **ESP32 D1 mini:** Das Modul darf nicht über seinen Rahmen hinausragen (die Antenne darf links über den Rand). Ist deins größer als 31,4 × 39 mm, gib mir die Maße. Die inneren Stiftreihen sitzen auf den mit RST/3V3 und TX/GND/5V beschrifteten Löchern, USB zeigt nach rechts. Für die äußeren Reihen und die zwei letzten inneren Pins gibt es freie Löcher, damit dort angelötete Stifte nicht auf die Platine drücken. Diese Löcher sind nicht angeschlossen.
+- **ESP32 D1 mini:** Das Modul darf nicht über seinen Rahmen hinausragen (die Antenne darf oben über den Rand). Ist deins größer als 31,4 × 39 mm, gib mir die Maße. Die inneren Stiftreihen sitzen auf den mit RST/3V3 und TX/GND/5V beschrifteten Löchern, USB zeigt nach unten. Für die äußeren Reihen und die zwei letzten inneren Pins gibt es freie Löcher, damit dort angelötete Stifte nicht auf die Platine drücken. Diese Löcher sind nicht angeschlossen.
 - **DFPlayer Mini:** Die beiden Stiftreihen liegen 17,78 mm auseinander. Der Kartenschlitz zeigt zur oberen Kante („microSD“).
 - **BME280:** Pinfolge VIN, GND, SCL, SDA. Bei anderer Reihenfolge auf deinem Modul nicht einstecken!
 
@@ -56,10 +56,10 @@ Andere Hersteller (JLCPCB, PCBWay …) nehmen die `wortuhr-platine-gerber.zip`.
 | R3 | 10 kΩ, 0,25 W | Spannungsteiler für den LDR |
 | R4, R5 | 5,1 kΩ, 0,25 W | CC1/CC2 für die USB-C-Buchse |
 | C1 | Elko 220 µF, ≥ 10 V, Ø 6,3 mm, RM 2,5 mm | auf die Polung achten: + ist das eckige Lötauge |
-| J4 | Schraubklemme 4-polig, RM 5,08 mm | USB-C-Buchse: 5V, GND, CC1, CC2 |
-| J1 | Schraubklemme 3-polig, RM 5,08 mm | LED-Streifen: +5V, GND, DATA |
-| J2 | Stiftleiste 2×6, RM 2,54 mm | Verteiler: obere Reihe GND, untere Reihe +5V |
-| J3 | Schraubklemme 2-polig, RM 5,08 mm | Lautsprecher |
+| J4 | Schraubklemme 4-polig, RM 3,5 mm (z. B. Phoenix PT 1,5/4-3,5-H) | USB-C-Buchse: 5V, GND, CC1, CC2 |
+| J3 | Schraubklemme 2-polig, RM 3,5 mm (z. B. Phoenix PT 1,5/2-3,5-H) | Lautsprecher |
+| J2 | Stiftleiste 2×6, RM 2,54 mm | Sammelschiene LED: obere Reihe GND, untere Reihe +5V |
+| J1 | Stiftleiste 1×1 | DATA des LED-Streifens |
 | J5 | Stiftleiste 1×2 | LDR (z. B. GL5528) zwischen 3V3 und A0 |
 | J6 | Stiftleiste 1×4 | I2C: 3V3, GND, SCL, SDA |
 | J7 | Stiftleiste 1×4 | Taster: GND, PWR, MOD, SPD |
@@ -72,6 +72,8 @@ R1 und R2 liegen unter dem DFPlayer. Sie werden zuerst eingelötet, danach die B
 **USB-C-Buchse (J4):** Eine USB-C-Einbaubuchse am Gehäuse mit vier Drähten an J4 anschließen: VBUS → 5V, GND → GND, CC1 → CC1, CC2 → CC2. R4 und R5 sagen dem Netzteil, dass es 5 V liefern soll. Hat dein Buchsen-Platinchen die 5,1-kΩ-Widerstände schon drauf (meist steht dann nur V und G dran), schließt du nur 5V und GND an.
 Ein USB-C-Netzteil liefert ohne Schnellladeprotokoll höchstens 3 A. Das reicht für eine Wortuhr, weil nur die Wörter leuchten. Bei voller Helligkeit in Weiß können 114 LEDs mehr ziehen. Dann die Helligkeit begrenzen oder ein 5-V-Netzteil mit mehr Strom an J4 (5V/GND) anschließen.
 
+**LED-Streifen (J1, J2):** DATA an J1. +5V und GND holst du von der Sammelschiene J2. Hat die Uhr mehrere Streifen oder Einspeisepunkte, nimmst du für jeden ein eigenes +5V/GND-Paar. Jeder Pin verträgt etwa 3 A.
+
 **Taster (J7):** Jeder Taster kommt zwischen GND und seinen Pin, Widerstände braucht es nicht. Die Firmware nutzt D4 (Ein/Aus), D6 (Modus) und D7 (Geschwindigkeit). Bei einer bestehenden Uhr trägst du die Pins einmal in der Weboberfläche im Abschnitt „Hardware-Pins“ ein: Power-Taste 16, Mode-Taste 19, Speed-Taste 23. Neue Uhren und Uhren nach einem Werksreset haben sie schon voreingestellt.
 
 **LDR (J5):** Fotowiderstand zwischen 3V3 und A0. R3 (10 kΩ) ist der zweite Teil des Spannungsteilers. Die automatische Helligkeit schaltest du in der Weboberfläche ein.
@@ -80,4 +82,4 @@ Ein USB-C-Netzteil liefert ohne Schnellladeprotokoll höchstens 3 A. Das reicht 
 
 ## Strom
 
-Der LED-Strom fließt zwischen USB-C-Klemme, LED-Klemme und Verteiler entlang der unteren Kante. Dort liegt oben eine große +5V-Fläche und unten die Massefläche. Wenn du die LEDs über J2 an mehreren Stellen einspeist, verteilt sich der Strom.
+Der LED-Strom fließt von der USB-C-Klemme links neben dem ESP hinunter und an der unteren Kante entlang zur Sammelschiene. Dort liegt oben eine breite +5V-Fläche und unten die Massefläche.
