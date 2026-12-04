@@ -51,7 +51,7 @@ Andere Hersteller (JLCPCB, PCBWay …) nehmen die `wortuhr-platine-gerber.zip`.
 | U1 | ESP32 D1 mini + 2 × Buchsenleiste 1×8, RM 2,54 mm | Buchsenleisten 8,5 mm hoch |
 | IC1 | DFPlayer Mini + 2 × Buchsenleiste 1×8, RM 2,54 mm | |
 | U2 | BME280-Modul (4 Pins) + Buchsenleiste 1×4 | das Modul steht senkrecht |
-| R1 | 3,9 Ω, 0,25–0,6 W, Metallschicht | in der Lautsprecherleitung |
+| R1 | 3,3–4,7 Ω, 0,25–0,6 W, Metallschicht (z. B. 3,3 Ω) | in der Lautsprecherleitung; der genaue Wert ist unkritisch |
 | R2 | 220 Ω, 0,25 W | in der BUSY-Leitung |
 | R3 | 10 kΩ, 0,25 W | Spannungsteiler für den LDR |
 | C1 | Elko 220 µF, ≥ 10 V, Ø 6,3 mm, RM 2,5 mm | auf die Polung achten: + ist das eckige Lötauge |

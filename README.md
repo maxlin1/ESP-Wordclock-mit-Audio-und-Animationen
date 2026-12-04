@@ -86,7 +86,7 @@ Die Erweiterungen sind in die bestehenden Seiten der Uhr eingebaut, Änderungen 
 Die Datenleitungen zwischen ESP und DFPlayer (RX/TX) haben **keine** Widerstände.
 
 **Sind die Widerstände nötig?**
-- **R1 (3,9 Ω, Lautsprecher):** empfohlen. Er begrenzt den Strom, damit der Verstärker des DFPlayers bei großer Lautstärke die 5 V nicht so stark belastet. Sonst kann der ESP neu starten oder es knackt. Bei einem 8-Ω-Lautsprecher und mittlerer Lautstärke geht es auch ohne, der Ton wird dann etwas lauter.
+- **R1 (3,9 Ω, Lautsprecher):** empfohlen. Er begrenzt den Strom, damit der Verstärker des DFPlayers bei großer Lautstärke die 5 V nicht so stark belastet. Sonst kann der ESP neu starten oder es knackt. Bei einem 8-Ω-Lautsprecher und mittlerer Lautstärke geht es auch ohne, der Ton wird dann etwas lauter. Statt 3,9 Ω gehen auch 3,3 Ω oder 4,7 Ω.
 - **R2 (220 Ω, BUSY):** nicht zwingend, ESP32 und DFPlayer arbeiten beide mit 3,3 V Logik. Er schützt beide Seiten, falls der Pin einmal falsch eingestellt ist. Ohne ihn einfach eine Drahtbrücke setzen.
 
 Manfreds Original-Platine (`Platine_Plan_Wortuhr_mp3.pdf`) hat dagegen 2,2 kΩ an BUSY, einen Elko mit 1800 µF, eine Verpolschutz-Diode und einen Anschluss für den Touch-Sensor (TTP223). Beides funktioniert mit dieser Firmware.
