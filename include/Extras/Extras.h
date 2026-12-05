@@ -18,6 +18,10 @@ namespace extras {
 
 #if EXTRAS_ENABLED
 
+// Call early in setup(), before the first LED output: loads the settings
+// that change the LED layout (minute LEDs at the start or end of the chain),
+// so the boot screens (WiFi symbol, IP address) are drawn correctly.
+void loadEarlySettings();
 // Call once at the end of setup() (needs I2C, WiFi and the OTA web server).
 void setup();
 // Call in every loop().
@@ -38,6 +42,7 @@ void mqttPublishState();
 
 #else
 
+inline void loadEarlySettings() {}
 inline void setup() {}
 inline void loop() {}
 inline bool ownsDisplay() { return false; }

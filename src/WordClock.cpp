@@ -557,6 +557,9 @@ void setup() {
     EEPROM.begin(EEPROM_SIZE);
     eeprom::read();
     ensureHardwarePins();
+    // LED layout settings of the extras (minute LEDs first/last) before the
+    // boot screens are drawn
+    extras::loadEarlySettings();
     ensureI2CPins();
     ensureTimezone();
     ensureTransitionType();
