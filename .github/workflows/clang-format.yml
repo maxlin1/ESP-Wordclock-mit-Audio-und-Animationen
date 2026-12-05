@@ -1,6 +1,25 @@
 name: Run clang-format Linter
 
-on: [push, pull_request]
+# Only when C/C++ code changes; pushes to branches other than main are
+# checked through their pull request (no double runs).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "**/*.h"
+      - "**/*.hpp"
+      - "**/*.cpp"
+      - "**/*.ino"
+      - ".clang-format"
+      - ".github/workflows/clang-format.yml"
+  pull_request:
+    paths:
+      - "**/*.h"
+      - "**/*.hpp"
+      - "**/*.cpp"
+      - "**/*.ino"
+      - ".clang-format"
+      - ".github/workflows/clang-format.yml"
 
 jobs:
   lint:

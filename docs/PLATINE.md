@@ -51,10 +51,10 @@ Andere Hersteller (JLCPCB, PCBWay …) nehmen die `wortuhr-platine-gerber.zip`.
 | U1 | ESP32 D1 mini + 2 × Buchsenleiste 1×8, RM 2,54 mm | Buchsenleisten 8,5 mm hoch |
 | IC1 | DFPlayer Mini + 2 × Buchsenleiste 1×8, RM 2,54 mm | |
 | U2 | BME280-Modul (4 Pins) + Buchsenleiste 1×4 | das Modul steht senkrecht |
-| R1 | 3,3–4,7 Ω, 0,25–0,6 W, Metallschicht (z. B. 3,3 Ω) | in der Lautsprecherleitung; der genaue Wert ist unkritisch |
-| R2 | 220 Ω, 0,25 W | in der BUSY-Leitung |
-| R3 | 10 kΩ, 0,25 W | Spannungsteiler für den LDR |
-| C1 | Elko 220 µF, ≥ 10 V, Ø 6,3 mm, RM 2,5 mm | auf die Polung achten: + ist das eckige Lötauge |
+| R1 | **3,3 Ω**, Metallschicht ½ W (orange-orange-schwarz-silber-braun) | Lautsprecherleitung; 3,3–4,7 Ω gehen, mit 8-Ω-Lautsprecher zur Not auch eine Drahtbrücke |
+| R2 | **220 Ω**, Metallschicht ½ W (rot-rot-schwarz-schwarz-braun) | BUSY-Leitung |
+| R3 | **10 kΩ**, Metallschicht ½ W (braun-schwarz-schwarz-rot-braun) | Spannungsteiler für den LDR; nur mit LDR nötig |
+| C1 | Elko **100 µF / 16 V** (100–220 µF, ≥ 10 V), Ø 5–6,3 mm, RM 2–2,5 mm | langes Beinchen (+) ins eckige Lötauge |
 | J4 | Schraubklemme 2-polig, RM 3,5 mm (z. B. Phoenix PT 1,5/2-3,5-H) | 5-V-Eingang: +5V, GND |
 | J3 | Schraubklemme 2-polig, RM 3,5 mm (z. B. Phoenix PT 1,5/2-3,5-H) | Lautsprecher |
 | J2 | Stiftleiste 2×6, RM 2,54 mm | Sammelschiene LED: obere Reihe GND, untere Reihe +5V |
@@ -63,6 +63,17 @@ Andere Hersteller (JLCPCB, PCBWay …) nehmen die `wortuhr-platine-gerber.zip`.
 | J6 | Stiftleiste 1×4 | I2C: 3V3, GND, SCL, SDA |
 | J7 | Stiftleiste 1×4 | Taster: GND, PWR, MOD, SPD |
 | | 4 × Schraube M3 + Abstandshalter | |
+
+**Außerhalb der Platine**
+
+| Teil | Hinweis |
+|---|---|
+| Elko 2200 µF / 16 V | am Anfang des LED-Streifens zwischen +5V und GND (langes Beinchen an +5V); fängt Stromspitzen ab |
+| Lautsprecher 8 Ω, 3 W | an J3 |
+| USB-C-Einbaubuchse 2-polig oder PD-Trigger-Platine (auf 5 V!) + Netzteil 5 V, ≥ 3 A | an J4 |
+| microSD-Karte bis 32 GB, FAT32 | für den DFPlayer |
+
+Die Widerstände sind ungepolt, die Richtung ist egal. Die Farbringe gelten für Metallschicht-Widerstände mit 5 Ringen; der braune Ring (Toleranz 1 %) ist der hintere.
 
 R1 und R2 liegen unter dem DFPlayer. Sie werden zuerst eingelötet, danach die Buchsenleisten. Was du nicht brauchst (LDR, I2C, Taster), lässt du einfach weg.
 
