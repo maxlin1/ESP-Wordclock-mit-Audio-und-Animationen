@@ -23,6 +23,7 @@ Die Hardware einer bestehenden Wortuhr_mp3 (WeMos D1 mini, DFPlayer, BME280) kan
 | 🔊 **Sound-Einstellungen** | Lautstärke, nachts leiser, Wochenende später laut, Nachtruhe; keine Töne, wenn die Uhr aus ist |
 | 🌡️ **Raumklima** | Temperatur, Luftfeuchte und Luftdruck mit BME280 / BMP280 |
 | 🏠 **Home Assistant** | alles per MQTT mit automatischer Erkennung: Schalter, Auswahlen, Tasten, Sensoren, Nachrichten mit Ton und Animation |
+| 🗣️ **Alexa ohne Home Assistant** | unter **Smart Home** einschaltbar: Die Uhr meldet sich bei einem Echo im selben WLAN wie eine Hue-Lampe (Ein/Aus, Helligkeit, Farbe; ohne Cloud und Skill). Mit Home Assistant ausgeschaltet lassen. |
 | ⬆️ **Firmware-Update** | in der Weboberfläche mit Fortschrittsanzeige |
 
 ## Weboberfläche
@@ -66,31 +67,38 @@ Die Erweiterungen sind in die bestehenden Seiten der Uhr eingebaut, Änderungen 
 | LED-Daten | D8 | GPIO 5 | DIN des LED-Streifens |
 | ESP → DFPlayer | D5 | GPIO 18 | RX des DFPlayers (direkt) |
 | DFPlayer → ESP | D3 | GPIO 17 | TX des DFPlayers (direkt) |
-| DFPlayer BUSY | D0 | GPIO 26 | BUSY über 2,2 kΩ (LOW, solange ein Ton spielt) |
+| DFPlayer BUSY | D0 | GPIO 26 | BUSY über 220 Ω (LOW, solange ein Ton spielt) |
 | I²C SCL | D1 | GPIO 22 | SCL des BME280 |
 | I²C SDA | D2 | GPIO 21 | SDA des BME280 |
 | LDR (optional) | A0 | GPIO 36 | Spannungsteiler LDR / 4,7 kΩ |
 | Versorgung | 5V / GND | 5V / GND | Netzteil 5 V (≥ 4 A für 114 LEDs) |
 
-**Bauteile auf der Platine** (nach Manfreds Platinenplan `Platine_Plan_Wortuhr_mp3.pdf`):
+**Bauteile auf der Platine** (nach dem KiCad-Schaltplan der Platine):
 
 | Bauteil | Farbringe | sitzt zwischen | wofür |
 |---|---|---|---|
-| 2,2 kΩ | rot-rot-rot-gold | D0 und BUSY des DFPlayers | Schutzwiderstand in der BUSY-Leitung |
-| 3,9 Ω | orange-weiß-gold-gold | SPK1 und Lautsprecher | begrenzt den Strom zum Lautsprecher |
-| 4,7 kΩ | gelb-violett-rot-gold | A0 und GND | Spannungsteiler für den LDR (Helligkeitssensor) |
-| 2,2 kΩ + 4,7 kΩ | | D7 und Touch-Sensor TTP223 | nur bei Manfreds „Sensor-Modus“; diese Firmware nutzt den Touch-Sensor nicht |
-| Elko 1800 µF / 6,3 V | | +5 V und GND | puffert die Versorgung |
-| Diode | | Eingang +5 V | Verpolschutz |
+| R2 220 Ω | rot-rot-braun-gold | D0 und BUSY des DFPlayers | Schutzwiderstand in der BUSY-Leitung |
+| R1 3,9 Ω | orange-weiß-gold-gold | SPK1 und Lautsprecher | begrenzt den Strom zum Lautsprecher |
+| C1 Elko 220 µF | | +5 V und GND | puffert die Versorgung |
+| J1 Schraubklemme 3-polig | | +5 V, GND, D8 | Anschluss des LED-Streifens |
+| J2 Stiftleiste 2 × 8 | | ungerade Pins +5 V, gerade Pins GND | Verteiler, um die LED-Streifen an mehreren Stellen einzuspeisen |
+| 4,7 kΩ (optional) | gelb-violett-rot-gold | A0 und GND | Spannungsteiler für einen LDR; auf der Platine nicht bestückt |
 
 Die Datenleitungen zwischen ESP und DFPlayer (RX/TX) haben **keine** Widerstände.
 
+**Sind die Widerstände nötig?**
+- **R1 (3,9 Ω, Lautsprecher):** empfohlen. Er begrenzt den Strom, damit der Verstärker des DFPlayers bei großer Lautstärke die 5 V nicht so stark belastet. Sonst kann der ESP neu starten oder es knackt. Bei einem 8-Ω-Lautsprecher und mittlerer Lautstärke geht es auch ohne, der Ton wird dann etwas lauter. Statt 3,9 Ω gehen auch 3,3 Ω oder 4,7 Ω.
+- **R2 (220 Ω, BUSY):** nicht zwingend, ESP32 und DFPlayer arbeiten beide mit 3,3 V Logik. Er schützt beide Seiten, falls der Pin einmal falsch eingestellt ist. Ohne ihn einfach eine Drahtbrücke setzen.
+
+Manfreds Original-Platine (`Platine_Plan_Wortuhr_mp3.pdf`) hat dagegen 2,2 kΩ an BUSY, einen Elko mit 1800 µF, eine Verpolschutz-Diode und einen Anschluss für den Touch-Sensor (TTP223). Beides funktioniert mit dieser Firmware.
+
 - **ESP32 D1 mini**: Nur die D1-mini-kompatible (innere) Stiftreihe wird gebraucht, dann passt er in den Sockel des WeMos D1 mini. Auf die Ausrichtung achten: 5V/GND und 3V3 müssen auf denselben Plätzen landen wie beim WeMos.
 - **DFPlayer Mini** an 5 V, Lautsprecher (3 W, 4–8 Ω) an SPK1/SPK2. Auf der microSD-Karte liegen die Sounds im Ordner `mp3` (`0001_….mp3` …), wie bei Wortuhr_mp3.
-- **BME280 / BMP280** an 3,3 V. Ein BMP280 liefert keine Luftfeuchte.
+- **BME280 / BMP280**: Auf der Platine an 5 V. Das ist nur mit einem Modul mit eigenem Spannungsregler in Ordnung (die üblichen Breakout-Platinen mit vier Pins). Module ohne Regler gehören an 3,3 V. Ein BMP280 liefert keine Luftfeuchte.
 - **LED-Kette**: 114 LEDs (110 Buchstaben + 4 Minuten-LEDs). Die Minuten-LEDs sind die ersten 4 LEDs der Kette, danach folgen die Buchstaben in Schlangenlinie von oben links (`MINUTE_LEDS_FIRST` in `include/ExtrasConfig.h`).
 - Alle Pins lassen sich später in der Weboberfläche ändern (Einstellungen → Hardware-Pins bzw. Sound).
 - Das Schaltbild wird mit `python3 tools/draw_wiring.py` erzeugt.
+- **Eigene Platine:** Ein fertiges Layout (120 × 32 mm, mit 5-V-Eingang für USB-C, LDR, I2C und Tastern) zum Bestellen, z. B. bei Aisler, mit Stückliste und Bestückungshinweisen: **[docs/PLATINE.md](docs/PLATINE.md)**.
 
 ## Layouts und Sounds
 
@@ -98,6 +106,8 @@ Die Datenleitungen zwischen ESP und DFPlayer (RX/TX) haben **keine** Widerständ
 - **[Übersicht der Sounds](docs/SOUNDS.md)** – welche Nummer welcher Ton ist (Gong, Effekte, Musik, Tiere, Ansagen).
 
 **Die mp3-Dateien sind nicht Teil dieses Repositorys.** Das Sound-Paket enthält unter anderem Ausschnitte bekannter Musikstücke und Aufnahmen, deren Rechte bei den Urhebern und Plattenfirmen liegen; sie dürfen hier nicht veröffentlicht werden. Wer eine Wortuhr_mp3 hat, verwendet einfach die vorhandene SD-Karte weiter. Ansonsten kann man eigene Dateien nach dem gleichen Schema benennen (`0720_name.mp3` im Ordner `mp3`) – zum Beispiel selbst aufgenommene oder frei lizenzierte Töne.
+
+**Sound zu leise?** Die eingestellte Lautstärke wird mit „Nachts leiser“ je nach Uhrzeit verringert (morgens um 6 Uhr z. B. auf 30 %, am Wochenende mit „Wochenende 2 Std. später laut“ noch zwei Stunden länger). Zum Testen „Nachts leiser“ unter **Einstellungen → Sound** kurz ausschalten. Außerdem: Lautsprecher in ein Gehäuse oder hinter eine Öffnung setzen (frei liegend klingt er deutlich leiser), 4 Ω statt 8 Ω oder R1 durch eine Drahtbrücke ersetzen, und leise aufgenommene MP3-Dateien vorher normalisieren.
 
 ## Uhr bauen
 
@@ -125,7 +135,7 @@ esptool.py --chip esp32 write_flash 0x0 wortuhr-esp32-komplett.bin
 ## Einrichten
 
 1. Nach dem Start öffnet die Uhr ein WLAN **„Connect_to_Wordclock“**. Damit verbinden und das eigene WLAN eintragen.
-2. Die Webseite der Uhr öffnen (`http://<IP-der-Uhr>`).
+2. Die Webseite der Uhr öffnen: **`http://espwordclock.local`** (klappt auf Mac, iPhone, Android und Windows 10/11 im selben WLAN; mit einem eigenen Hostnamen `http://<hostname>.local`). Alternativ die IP: Sie läuft nach jedem Start als Lauftext über die Front („IP:192.168.…“), steht in Home Assistant unter den Diagnosewerten und lässt sich mit einer Netzwerk-Scanner-App (z. B. Fing) finden.
 3. **Anzeigeoptionen → Front**: Layout prüfen – voreingestellt ist **„🇩🇪 10 × 11 Nero“** ([Welches Layout habe ich?](docs/LAYOUTS.md#welches-layout-habe-ich)). Steht „ES IST … UHR“ an der falschen Stelle, passt das Layout nicht zur Frontplatte ([Übersicht](docs/LAYOUTS.md)).
 4. **Einstellungen**: LED-Typ **WS2812 GRB**.
 5. **Smart Home → MQTT**: Broker, Benutzer und Passwort eintragen, MQTT aktivieren, „Sende HA Discovery“ anklicken (siehe [Home Assistant](#home-assistant)).

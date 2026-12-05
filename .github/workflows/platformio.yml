@@ -1,6 +1,29 @@
 name: PlatformIO CI
 
-on: [push, pull_request]
+# Not for changes that only touch documentation or the board/front files.
+# Branches other than main are built through their pull request.
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "hardware/**"
+      - "pics/**"
+      - "svg/**"
+      - "**/*.md"
+      - "tools/make_*.py"
+      - "tools/draw_wiring.py"
+      - "tools/fonts/**"
+  pull_request:
+    paths-ignore:
+      - "docs/**"
+      - "hardware/**"
+      - "pics/**"
+      - "svg/**"
+      - "**/*.md"
+      - "tools/make_*.py"
+      - "tools/draw_wiring.py"
+      - "tools/fonts/**"
 
 jobs:
   build:

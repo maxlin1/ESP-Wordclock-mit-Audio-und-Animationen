@@ -10,6 +10,7 @@
 #elif defined(ESP32)
 #include <ESPmDNS.h>
 #include <HTTPUpdateServer.h>
+#include <Preferences.h>
 #include <Update.h>
 #include <WebServer.h>
 #include <WiFi.h>
@@ -280,8 +281,50 @@ void applyTimezone() {
 
 //------------------------------------------------------------------------------
 
+// Clocks set up before the button connector of the controller board
+// (docs/PLATINE.md) have all three buttons disabled (255) in the EEPROM. Give
+// them the board's button pins once, unless one of these pins is already in
+// use. Unconnected button pins do nothing (internal pull-up).
+void migrateButtonPins() {
+#if defined(ESP32) && !defined(CONFIG_IDF_TARGET_ESP32C3)
+    Preferences migration;
+    migration.begin("migrate", false);
+    if (migration.getBool("buttons", false)) {
+        migration.end();
+        return;
+    }
+    migration.putBool("buttons", true);
+    migration.end();
+
+    const uint8_t pins[] = {POWER_BUTTON_PIN, MODE_BUTTON_PIN,
+                            SPEED_BUTTON_PIN};
+    if (G.hardwarePins.powerButton != 255 || G.hardwarePins.modeButton != 255 ||
+        G.hardwarePins.speedButton != 255) {
+        return; // the user has chosen button pins already
+    }
+    for (uint8_t pin : pins) {
+        if (pin == 255 || pin == G.hardwarePins.led || pin == G.i2cSdaPin ||
+            pin == G.i2cSclPin) {
+            return;
+        }
+    }
+    G.hardwarePins.powerButton = POWER_BUTTON_PIN;
+    G.hardwarePins.modeButton = MODE_BUTTON_PIN;
+    G.hardwarePins.speedButton = SPEED_BUTTON_PIN;
+    if (!hardwarePinsAreValid()) {
+        G.hardwarePins.powerButton = 255;
+        G.hardwarePins.modeButton = 255;
+        G.hardwarePins.speedButton = 255;
+        return;
+    }
+    Serial.println("Button pins set to the controller board (16/19/23)");
+    eeprom::write();
+#endif
+}
+
 void ensureHardwarePins() {
     if (hardwarePinsAreValid()) {
+        migrateButtonPins();
         return;
     }
 

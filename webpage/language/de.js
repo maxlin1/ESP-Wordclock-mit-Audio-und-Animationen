@@ -476,6 +476,13 @@ let TRANSLATION_DE_DE = {
 			"busy-pin": "BUSY",
 			"reset": "MP3-Player neu starten"
 		},
+		"alexa": {
+			"h2": "Alexa (ohne Home Assistant)",
+			"help": "Nur für Uhren ohne Home Assistant: Die Uhr meldet sich bei einem Echo im selben WLAN wie eine Philips-Hue-Lampe. Dann gehen Ein/Aus, Helligkeit und Farbe per Sprache, ohne Cloud und ohne Skill. Mit Home Assistant bitte ausgeschaltet lassen und die Uhr über Home Assistant an Alexa geben.",
+			"enabled": "Alexa aktivieren",
+			"name": "Name in Alexa",
+			"steps": "Einschalten, Namen vergeben und dann „Alexa, suche Geräte“ sagen. Danach z. B. „Alexa, schalte die Wortuhr ein“, „… auf 50 Prozent“, „… auf Blau“."
+		},
 		"climate": {
 			"h2": "Raumklima",
 			"sensor": "Sensor",

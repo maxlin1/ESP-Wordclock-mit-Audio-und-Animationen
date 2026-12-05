@@ -10,6 +10,17 @@ on:
   push:
     branches: ["**"]
     tags: ["v*"]
+    # No firmware build for changes that only touch documentation or the
+    # board/front files (path filters do not apply to tags).
+    paths-ignore:
+      - "docs/**"
+      - "hardware/**"
+      - "pics/**"
+      - "svg/**"
+      - "**/*.md"
+      - "tools/make_*.py"
+      - "tools/draw_wiring.py"
+      - "tools/fonts/**"
   workflow_dispatch:
 
 permissions:

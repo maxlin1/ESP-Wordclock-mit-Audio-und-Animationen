@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Extras/Hue.h"
 #include "SensitiveData.h"
 #include "WebPageContent.h"
 #include "WebSocketsServer.h"
@@ -15,6 +16,20 @@ public:
     WebPageAdapter(int port) : WebSocketsServer(port) {}
 
     /**
+     * Remembers the Content-Length of the current request: the body of a
+     * POST/PUT request for the Alexa light (Extras/Hue.h) is read from the
+     * connection afterwards.
+     */
+    bool execHttpHeaderValidation(String headerName,
+                                  String headerValue) override {
+        if (headerName.equalsIgnoreCase("Content-Length")) {
+            contentLength = headerValue.toInt();
+        }
+        return WebSocketsServer::execHttpHeaderValidation(headerName,
+                                                          headerValue);
+    }
+
+    /**
      * @param client WSclient_t *  ptr to the client struct
      */
     void handleNonWebsocketConnection(WSclient_t *client) override {
@@ -27,6 +42,14 @@ public:
         // remove GET request data from URL
         String url = client->cUrl.substring(0, length);
         // ----------------------------------------
+        // Alexa (Hue emulation): /description.xml, /api/... and the POST/PUT
+        // requests (no URL, see Extras/Hue.h)
+        const int bodyLength = contentLength;
+        contentLength = -1;
+        if (extras::hue::handleHttp(*client->tcp, url, bodyLength)) {
+            clientDisconnect(client);
+            return;
+        }
         if (url.endsWith("favicon.ico")) {
             snprintf(buf, sizeof(buf),
                      "HTTP/1.1 200 OK\r\n"
@@ -75,6 +98,9 @@ public:
             yield();
         }
     }
+
+private:
+    int contentLength = -1;
 };
 
 // Defined in WebPageAdapter.cpp.
