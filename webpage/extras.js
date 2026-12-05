@@ -198,6 +198,9 @@
 
 		settings.altitude = Number(byId("climate-altitude").value);
 		settings.temperatureOffset = Number(byId("climate-offset").value);
+
+		settings.alexa = byId("alexa-enabled").checked;
+		settings.alexaName = byId("alexa-name").value.trim() || "Wortuhr";
 		return settings;
 	}
 
@@ -350,6 +353,10 @@
 		// room climate
 		byId("climate-altitude").value = settings.altitude;
 		byId("climate-offset").value = settings.temperatureOffset;
+
+		// Alexa (smart home page)
+		byId("alexa-enabled").checked = Boolean(settings.alexa);
+		byId("alexa-name").value = settings.alexaName || "Wortuhr";
 	}
 
 	function renderStatus() {

@@ -23,6 +23,7 @@ Die Hardware einer bestehenden Wortuhr_mp3 (WeMos D1 mini, DFPlayer, BME280) kan
 | 🔊 **Sound-Einstellungen** | Lautstärke, nachts leiser, Wochenende später laut, Nachtruhe; keine Töne, wenn die Uhr aus ist |
 | 🌡️ **Raumklima** | Temperatur, Luftfeuchte und Luftdruck mit BME280 / BMP280 |
 | 🏠 **Home Assistant** | alles per MQTT mit automatischer Erkennung: Schalter, Auswahlen, Tasten, Sensoren, Nachrichten mit Ton und Animation |
+| 🗣️ **Alexa ohne Home Assistant** | unter **Smart Home** einschaltbar: Die Uhr meldet sich bei einem Echo im selben WLAN wie eine Hue-Lampe (Ein/Aus, Helligkeit, Farbe; ohne Cloud und Skill). Mit Home Assistant ausgeschaltet lassen. |
 | ⬆️ **Firmware-Update** | in der Weboberfläche mit Fortschrittsanzeige |
 
 ## Weboberfläche

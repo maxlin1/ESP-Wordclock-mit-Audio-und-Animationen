@@ -9,6 +9,7 @@
 #include "Extras/AnimationPlayer.h"
 #include "Extras/Bme280.h"
 #include "Extras/DfPlayer.h"
+#include "Extras/Hue.h"
 #include "Led.h"
 
 #include <Preferences.h>
@@ -115,6 +116,9 @@ struct Settings {
     uint8_t colorAuto = 0;   // see COLOR_AUTO_*
     uint16_t colorFade = 60; // seconds to fade to the next color
     uint8_t colorCycle = 24; // hours for one round through all colors
+    // Alexa without Home Assistant (Hue emulation, see Extras/Hue.h)
+    bool alexa = false;
+    String alexaName = "Wortuhr";
 };
 
 enum ColorAuto : uint8_t {
@@ -818,6 +822,8 @@ void settingsToJson(JsonObject o) {
     o["colorAuto"] = cfg.colorAuto;
     o["colorFade"] = cfg.colorFade;
     o["colorCycle"] = cfg.colorCycle;
+    o["alexa"] = cfg.alexa;
+    o["alexaName"] = cfg.alexaName;
 }
 
 uint8_t pinOrNone(JsonVariantConst v, uint8_t fallback) {
@@ -871,6 +877,12 @@ void settingsFromJson(JsonObjectConst o) {
         constrain(o["colorFade"] | static_cast<int>(cfg.colorFade), 0, 3600);
     cfg.colorCycle =
         constrain(o["colorCycle"] | static_cast<int>(cfg.colorCycle), 1, 168);
+    cfg.alexa = o["alexa"] | cfg.alexa;
+    if (o.containsKey("alexaName")) {
+        String name = String(static_cast<const char *>(o["alexaName"] | ""));
+        name.trim();
+        cfg.alexaName = name.length() > 0 ? name.substring(0, 32) : "Wortuhr";
+    }
 }
 
 void eventsToJson(JsonArray a) {
@@ -963,7 +975,7 @@ void setDefaultEvents() {
 }
 
 void saveSettings() {
-    DynamicJsonDocument doc(1024);
+    DynamicJsonDocument doc(1536);
     settingsToJson(doc.to<JsonObject>());
     String json;
     serializeJson(doc, json);
@@ -981,7 +993,7 @@ void saveEvents() {
 void loadSettings() {
     const String cfgJson = prefs.getString("cfg", "");
     if (cfgJson.length() > 0) {
-        DynamicJsonDocument doc(1024);
+        DynamicJsonDocument doc(1536);
         if (!deserializeJson(doc, cfgJson)) {
             settingsFromJson(doc.as<JsonObjectConst>());
         }
@@ -1520,6 +1532,7 @@ void setup() {
 //------------------------------------------------------------------------------
 
 void loop() {
+    hue::loop(cfg.alexa, cfg.alexaName);
     audio.loop();
     player.loop();
     loopShow();

@@ -85,7 +85,7 @@ Ein USB-C-Netzteil liefert ohne Schnellladeprotokoll höchstens 3 A. Das reicht 
 
 **LED-Streifen (J1, J2):** DATA an J1. +5V und GND holst du von der Sammelschiene J2. Hat die Uhr mehrere Streifen oder Einspeisepunkte, nimmst du für jeden ein eigenes +5V/GND-Paar. Jeder Pin verträgt etwa 3 A.
 
-**Taster (J7):** Jeder Taster kommt zwischen GND und seinen Pin, Widerstände braucht es nicht. Die Firmware nutzt D4 (Ein/Aus), D6 (Modus) und D7 (Geschwindigkeit). Bei einer bestehenden Uhr trägst du die Pins einmal in der Weboberfläche im Abschnitt „Hardware-Pins“ ein: Power-Taste 16, Mode-Taste 19, Speed-Taste 23. Neue Uhren und Uhren nach einem Werksreset haben sie schon voreingestellt.
+**Taster (J7):** Jeder Taster kommt zwischen GND und seinen Pin, Widerstände braucht es nicht. Die Firmware nutzt D4 (Ein/Aus), D6 (Modus) und D7 (Geschwindigkeit). Die Firmware stellt diese Pins (Power-Taste 16, Mode-Taste 19, Speed-Taste 23) selbst ein: bei neuen Uhren sofort, bei bestehenden Uhren einmalig nach dem Update, sofern dort noch keine Taster eingetragen waren. Nachsehen und ändern lassen sie sich unter Einstellungen → „Hardware-Pins“.
 
 **LDR (J5):** Fotowiderstand zwischen 3V3 und A0. R3 (10 kΩ) ist der zweite Teil des Spannungsteilers. Die automatische Helligkeit schaltest du in der Weboberfläche ein.
 

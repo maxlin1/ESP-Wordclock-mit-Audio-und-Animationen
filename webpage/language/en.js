@@ -476,6 +476,13 @@ let TRANSLATION_EN_US = {
 			"busy-pin": "BUSY",
 			"reset": "Restart MP3 player"
 		},
+		"alexa": {
+			"h2": "Alexa (without Home Assistant)",
+			"help": "Only for clocks without Home Assistant: the clock presents itself to an Echo in the same Wi-Fi like a Philips Hue lamp. On/off, brightness and colour then work by voice, without cloud or skill. With Home Assistant keep this off and connect the clock to Alexa through Home Assistant.",
+			"enabled": "Enable Alexa",
+			"name": "Name in Alexa",
+			"steps": "Switch it on, choose a name and say \"Alexa, discover devices\". Then e.g. \"Alexa, turn on the word clock\", \"... to 50 percent\", \"... to blue\"."
+		},
 		"climate": {
 			"h2": "Room climate",
 			"sensor": "Sensor",
