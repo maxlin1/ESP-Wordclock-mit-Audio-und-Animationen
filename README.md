@@ -106,6 +106,8 @@ Manfreds Original-Platine (`Platine_Plan_Wortuhr_mp3.pdf`) hat dagegen 2,2 kΩ a
 
 **Die mp3-Dateien sind nicht Teil dieses Repositorys.** Das Sound-Paket enthält unter anderem Ausschnitte bekannter Musikstücke und Aufnahmen, deren Rechte bei den Urhebern und Plattenfirmen liegen; sie dürfen hier nicht veröffentlicht werden. Wer eine Wortuhr_mp3 hat, verwendet einfach die vorhandene SD-Karte weiter. Ansonsten kann man eigene Dateien nach dem gleichen Schema benennen (`0720_name.mp3` im Ordner `mp3`) – zum Beispiel selbst aufgenommene oder frei lizenzierte Töne.
 
+**Sound zu leise?** Die eingestellte Lautstärke wird mit „Nachts leiser“ je nach Uhrzeit verringert (morgens um 6 Uhr z. B. auf 30 %, am Wochenende mit „Wochenende später laut“ noch zwei Stunden länger). Zum Testen „Nachts leiser“ unter **Einstellungen → Sound** kurz ausschalten. Außerdem: Lautsprecher in ein Gehäuse oder hinter eine Öffnung setzen (frei liegend klingt er deutlich leiser), 4 Ω statt 8 Ω oder R1 durch eine Drahtbrücke ersetzen, und leise aufgenommene MP3-Dateien vorher normalisieren.
+
 ## Uhr bauen
 
 **[Bauanleitung](docs/BAUANLEITUNG.md)** – Aufbau in Schichten, Größe und LED-Abstand, Weg A (Fräse/Laser, z. B. Edelstahl 45 × 45 cm) und Weg B (3D-Drucker, z. B. Bambu Lab A1), Zusammenbau. Die Dateien für Front, Lichtgitter, Rückwand und den 3D-Druck (SVG, DXF, STL, 3MF) erzeugt `tools/make_front.py` aus jedem Layout:
@@ -132,7 +134,7 @@ esptool.py --chip esp32 write_flash 0x0 wortuhr-esp32-komplett.bin
 ## Einrichten
 
 1. Nach dem Start öffnet die Uhr ein WLAN **„Connect_to_Wordclock“**. Damit verbinden und das eigene WLAN eintragen.
-2. Die Webseite der Uhr öffnen (`http://<IP-der-Uhr>`).
+2. Die Webseite der Uhr öffnen: **`http://espwordclock.local`** (klappt auf Mac, iPhone, Android und Windows 10/11 im selben WLAN; mit einem eigenen Hostnamen `http://<hostname>.local`). Alternativ die IP: Sie läuft nach jedem Start als Lauftext über die Front („IP:192.168.…“), steht in Home Assistant unter den Diagnosewerten und lässt sich mit einer Netzwerk-Scanner-App (z. B. Fing) finden.
 3. **Anzeigeoptionen → Front**: Layout prüfen – voreingestellt ist **„🇩🇪 10 × 11 Nero“** ([Welches Layout habe ich?](docs/LAYOUTS.md#welches-layout-habe-ich)). Steht „ES IST … UHR“ an der falschen Stelle, passt das Layout nicht zur Frontplatte ([Übersicht](docs/LAYOUTS.md)).
 4. **Einstellungen**: LED-Typ **WS2812 GRB**.
 5. **Smart Home → MQTT**: Broker, Benutzer und Passwort eintragen, MQTT aktivieren, „Sende HA Discovery“ anklicken (siehe [Home Assistant](#home-assistant)).
