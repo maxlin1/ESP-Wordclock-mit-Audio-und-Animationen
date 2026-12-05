@@ -476,6 +476,11 @@ let TRANSLATION_EN_US = {
 			"busy-pin": "BUSY",
 			"reset": "Restart MP3 player"
 		},
+		"minute-leds": {
+			"label": "Minute LEDs in the chain",
+			"first": "at the start (before the letters)",
+			"last": "at the end (after the letters)"
+		},
 		"alexa": {
 			"h2": "Alexa (without Home Assistant)",
 			"help": "Only for clocks without Home Assistant: the clock presents itself to an Echo in the same Wi-Fi like a Philips Hue lamp. On/off, brightness and colour then work by voice, without cloud or skill. With Home Assistant keep this off and connect the clock to Alexa through Home Assistant.",

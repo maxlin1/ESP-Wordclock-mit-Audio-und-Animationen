@@ -3,7 +3,7 @@
 #include <initializer_list>
 #include <string.h> // memset (resetWordIds)
 
-#include "../ExtrasConfig.h" // MINUTE_LEDS_FIRST
+#include "../ExtrasConfig.h" // minuteLedsFirst
 #include "FrontWord.h"
 
 enum class LanguageAbbreviation {
@@ -265,23 +265,20 @@ public:
             }
         }
 
-#if MINUTE_LEDS_FIRST
-        // The minute LEDs sit at the start of the chain, the matrix follows
-        // (one LED per letter).
-        returnValue += MINUTE_LEDS_FIRST_COUNT;
-        numPixelsWordMatrix += MINUTE_LEDS_FIRST_COUNT;
-#endif
+        if (minuteLedsFirst) {
+            // The minute LEDs sit at the start of the chain, the matrix
+            // follows (one LED per letter).
+            returnValue += numPixelsMinuteMatrix();
+            numPixelsWordMatrix += numPixelsMinuteMatrix();
+        }
 
         return checkedFrontMatrixIndex(returnValue, numPixelsWordMatrix);
     };
 
     virtual void getMinuteArray(uint16_t *returnArr, MinuteVariant variant) {
-#if MINUTE_LEDS_FIRST
-        // Minute LEDs are the first LEDs of the chain.
-        const uint16_t numPixelsWordMatrix = 0;
-#else
-        const uint16_t numPixelsWordMatrix = numPixelsWordMatrixAdjusted();
-#endif
+        // Minute LEDs at the start of the chain or after the letter matrix.
+        const uint16_t numPixelsWordMatrix =
+            minuteLedsFirst ? 0 : numPixelsWordMatrixAdjusted();
         const uint8_t spacing = variant == MinuteVariant::LED7x ? 2 : 1;
 
         for (uint8_t i = 0; i < 4; i++) {
