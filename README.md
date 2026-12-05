@@ -106,7 +106,7 @@ Manfreds Original-Platine (`Platine_Plan_Wortuhr_mp3.pdf`) hat dagegen 2,2 kΩ a
 
 **Die mp3-Dateien sind nicht Teil dieses Repositorys.** Das Sound-Paket enthält unter anderem Ausschnitte bekannter Musikstücke und Aufnahmen, deren Rechte bei den Urhebern und Plattenfirmen liegen; sie dürfen hier nicht veröffentlicht werden. Wer eine Wortuhr_mp3 hat, verwendet einfach die vorhandene SD-Karte weiter. Ansonsten kann man eigene Dateien nach dem gleichen Schema benennen (`0720_name.mp3` im Ordner `mp3`) – zum Beispiel selbst aufgenommene oder frei lizenzierte Töne.
 
-**Sound zu leise?** Die eingestellte Lautstärke wird mit „Nachts leiser“ je nach Uhrzeit verringert (morgens um 6 Uhr z. B. auf 30 %, am Wochenende mit „Wochenende später laut“ noch zwei Stunden länger). Zum Testen „Nachts leiser“ unter **Einstellungen → Sound** kurz ausschalten. Außerdem: Lautsprecher in ein Gehäuse oder hinter eine Öffnung setzen (frei liegend klingt er deutlich leiser), 4 Ω statt 8 Ω oder R1 durch eine Drahtbrücke ersetzen, und leise aufgenommene MP3-Dateien vorher normalisieren.
+**Sound zu leise?** Die eingestellte Lautstärke wird mit „Nachts leiser“ je nach Uhrzeit verringert (morgens um 6 Uhr z. B. auf 30 %, am Wochenende mit „Wochenende 2 Std. später laut“ noch zwei Stunden länger). Zum Testen „Nachts leiser“ unter **Einstellungen → Sound** kurz ausschalten. Außerdem: Lautsprecher in ein Gehäuse oder hinter eine Öffnung setzen (frei liegend klingt er deutlich leiser), 4 Ω statt 8 Ω oder R1 durch eine Drahtbrücke ersetzen, und leise aufgenommene MP3-Dateien vorher normalisieren.
 
 ## Uhr bauen
 
