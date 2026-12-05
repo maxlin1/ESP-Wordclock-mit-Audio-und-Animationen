@@ -145,24 +145,31 @@ void lightToJson(JsonObject o) {
 
 void applyState(const JsonDocument &doc) {
     bool changed = false;
-    HsbColor c = G.color[Foreground];
+    const bool hasOn = doc.containsKey("on");
+    const bool on = hasOn && doc["on"].as<bool>();
 
-    if (doc.containsKey("on")) {
-        led.setState(doc["on"].as<bool>());
+    // The clock switches off by setting the brightness to 0 (Led::setState),
+    // so switch on first, then change the colour, and switch off last.
+    // Otherwise the colour written back below would turn it on again.
+    if (hasOn && on) {
+        led.setState(true);
         changed = true;
     }
+
+    HsbColor c = G.color[Foreground];
+    bool colorChanged = false;
     // Manual brightness must not fight the ambient-light control.
     if (doc.containsKey("bri") && !G.autoBrightEnabled) {
         c.B = constrain(doc["bri"].as<int>(), 1, 254) / 254.0f;
         G.color[GradientEnd].B = c.B;
-        changed = true;
+        colorChanged = true;
     }
     if (doc.containsKey("xy")) {
         c = fromXy(doc["xy"][0].as<float>(), doc["xy"][1].as<float>(), c.B);
-        changed = true;
+        colorChanged = true;
     } else if (doc.containsKey("ct")) {
         c = fromMired(doc["ct"].as<int>(), c.B);
-        changed = true;
+        colorChanged = true;
     } else if (doc.containsKey("hue") || doc.containsKey("sat")) {
         if (doc.containsKey("hue")) {
             c.H = constrain(doc["hue"].as<long>(), 0L, 65535L) / 65535.0f;
@@ -170,12 +177,20 @@ void applyState(const JsonDocument &doc) {
         if (doc.containsKey("sat")) {
             c.S = constrain(doc["sat"].as<int>(), 0, 254) / 254.0f;
         }
+        colorChanged = true;
+    }
+    if (colorChanged) {
+        G.color[Foreground] = c;
+        changed = true;
+    }
+
+    if (hasOn && !on) {
+        led.setState(false);
         changed = true;
     }
     if (!changed) {
         return;
     }
-    G.color[Foreground] = c;
     parametersChanged = true;
     webStateChanged = true;
     colorChangedByWebsite = true; // saved at the next full minute
