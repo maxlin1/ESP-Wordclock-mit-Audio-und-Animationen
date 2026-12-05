@@ -122,8 +122,8 @@ LABELS = [
     ("Antenne oben, USB unten", ESP_X + 11.43, 14.0, 0.8, 0),
     # LED strip
     ("LED-Streifen", 59.5, 21.0, 0.9, 0),
-    ("GND", 58.35, 22.8, 0.8, 0),
-    ("+5V", 49.3, 27.4, 0.8, 90),
+    ("GND - obere Reihe", 58.35, 22.8, 0.8, 0),
+    ("+5V - untere Reihe", 58.35, 29.7, 0.8, 0),
     ("DATA", 68.5, 24.6, 0.8, 0),
     ("microSD", DF_X + 9.4, 5.8, 0.8, 0),
     # I2C and buttons
