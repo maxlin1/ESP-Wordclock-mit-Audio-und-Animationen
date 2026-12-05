@@ -34,7 +34,7 @@ Die Größe der Uhr ergibt sich aus dem **Abstand der LEDs** auf dem Streifen. J
 | 60 LEDs/m | 16,67 mm | 183 × 167 mm | ca. 217 × 200 mm | **3D-Drucker** (A1), Laser |
 | 60 LEDs/m, 8 × 8 | 16,67 mm | 133 × 133 mm | ca. 167 × 167 mm | 3D-Drucker |
 
-Eine 10 × 11-Uhr braucht **114 LEDs**: 110 Buchstaben und 4 Minuten-LEDs. In dieser Firmware kommen die 4 Minuten-LEDs **zuerst** in der Kette, danach folgen die Buchstaben in Schlangenlinie, oben links beginnend. So zeigt es die Datei `rueckwand`. Wie viele Zeilen und Spalten ein Layout hat, steht in der [Übersicht der Layouts](LAYOUTS.md).
+Eine 10 × 11-Uhr braucht **114 LEDs**: 110 Buchstaben und 4 Minuten-LEDs. Die 4 Minuten-LEDs können **am Anfang** der Kette sitzen (vor den Buchstaben, so zeigt es die Datei `rueckwand`) oder **am Ende** (nach der letzten Zeile, z. B. als kurzer Streifen unten in der Mitte). Das stellst du in der Weboberfläche unter **Anzeige → Front → „Minuten-LEDs in der Kette“** ein; „Minutenzählrichtung invertieren“ dreht ihre Reihenfolge um. Die Buchstaben folgen in Schlangenlinie, oben links beginnend. Wie viele Zeilen und Spalten ein Layout hat, steht in der [Übersicht der Layouts](LAYOUTS.md).
 
 **Stromversorgung:** 5 V mit mindestens 4 A für 114 LEDs. Sehr lange Ketten an beiden Enden einspeisen.
 

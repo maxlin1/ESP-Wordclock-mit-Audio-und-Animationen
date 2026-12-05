@@ -476,6 +476,11 @@ let TRANSLATION_DE_DE = {
 			"busy-pin": "BUSY",
 			"reset": "MP3-Player neu starten"
 		},
+		"minute-leds": {
+			"label": "Minuten-LEDs in der Kette",
+			"first": "am Anfang (vor den Buchstaben)",
+			"last": "am Ende (nach den Buchstaben)"
+		},
 		"alexa": {
 			"h2": "Alexa (ohne Home Assistant)",
 			"help": "Nur für Uhren ohne Home Assistant: Die Uhr meldet sich bei einem Echo im selben WLAN wie eine Philips-Hue-Lampe. Dann gehen Ein/Aus, Helligkeit und Farbe per Sprache, ohne Cloud und ohne Skill. Mit Home Assistant bitte ausgeschaltet lassen und die Uhr über Home Assistant an Alexa geben.",

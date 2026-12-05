@@ -199,6 +199,8 @@
 		settings.altitude = Number(byId("climate-altitude").value);
 		settings.temperatureOffset = Number(byId("climate-offset").value);
 
+		settings.minuteLedsFirst = byId("minute-leds-position").value === "first";
+
 		settings.alexa = byId("alexa-enabled").checked;
 		settings.alexaName = byId("alexa-name").value.trim() || "Wortuhr";
 		return settings;
@@ -355,6 +357,9 @@
 		byId("climate-offset").value = settings.temperatureOffset;
 
 		// Alexa (smart home page)
+		// Minute LEDs at the start or the end of the LED chain (Anzeige -> Front)
+		byId("minute-leds-position").value = settings.minuteLedsFirst === false ? "last" : "first";
+
 		byId("alexa-enabled").checked = Boolean(settings.alexa);
 		byId("alexa-name").value = settings.alexaName || "Wortuhr";
 	}

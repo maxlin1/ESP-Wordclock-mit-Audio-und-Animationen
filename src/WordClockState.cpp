@@ -1,6 +1,7 @@
 #include "WordClockState.h"
 
 #include "Config.h"
+#include "ExtrasConfig.h"
 
 // Definitions of the global word clock state. Declared as `extern` in
 // WordClockState.h; defined here exactly once so every translation unit that
@@ -29,6 +30,7 @@ uint16_t minutePixelArray[4] = {0};
 bool frameArray[MAX_SECONDS_FRAME_LED_COUNT] = {false};
 bool parametersChanged = false;
 bool colorChangedByWebsite = false;
+bool minuteLedsFirst = MINUTE_LEDS_FIRST;
 bool webStateChanged = false;
 uint8_t i2cScanSdaPin = HARDWARE_PIN_DISABLED;
 uint8_t i2cScanSclPin = HARDWARE_PIN_DISABLED;

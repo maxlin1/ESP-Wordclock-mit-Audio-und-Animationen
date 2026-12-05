@@ -52,9 +52,13 @@
 /*
  * Some clocks have the four minute LEDs at the *start* of the LED chain
  * (LED 0-3) and the letter matrix afterwards. Upstream ESPWortuhr expects the
- * minute LEDs at the end of the chain. Set to true for the first variant.
+ * minute LEDs at the end of the chain. MINUTE_LEDS_FIRST is the default; the
+ * web page (Anzeige -> Front) switches it at run time (minuteLedsFirst).
  *
  * Valid values [true, false]
  */
 #define MINUTE_LEDS_FIRST true
 #define MINUTE_LEDS_FIRST_COUNT 4
+
+// Run-time choice, defined in WordClockState.cpp, stored with the extras.
+extern bool minuteLedsFirst;

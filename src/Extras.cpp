@@ -822,6 +822,7 @@ void settingsToJson(JsonObject o) {
     o["colorAuto"] = cfg.colorAuto;
     o["colorFade"] = cfg.colorFade;
     o["colorCycle"] = cfg.colorCycle;
+    o["minuteLedsFirst"] = minuteLedsFirst;
     o["alexa"] = cfg.alexa;
     o["alexaName"] = cfg.alexaName;
 }
@@ -877,6 +878,14 @@ void settingsFromJson(JsonObjectConst o) {
         constrain(o["colorFade"] | static_cast<int>(cfg.colorFade), 0, 3600);
     cfg.colorCycle =
         constrain(o["colorCycle"] | static_cast<int>(cfg.colorCycle), 1, 168);
+    if (o.containsKey("minuteLedsFirst")) {
+        const bool first = o["minuteLedsFirst"].as<bool>();
+        if (first != minuteLedsFirst) {
+            minuteLedsFirst = first;
+            led.clear();
+            parametersChanged = true;
+        }
+    }
     cfg.alexa = o["alexa"] | cfg.alexa;
     if (o.containsKey("alexaName")) {
         String name = String(static_cast<const char *>(o["alexaName"] | ""));
