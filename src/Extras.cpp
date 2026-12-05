@@ -1521,6 +1521,23 @@ void publishClimate() {
 // Public interface
 //------------------------------------------------------------------------------
 
+void loadEarlySettings() {
+    Preferences early;
+    if (!early.begin("extras", true)) {
+        return; // nothing saved yet
+    }
+    const String cfgJson = early.getString("cfg", "");
+    early.end();
+    if (cfgJson.length() == 0) {
+        return;
+    }
+    DynamicJsonDocument doc(1536);
+    if (deserializeJson(doc, cfgJson) || !doc.containsKey("minuteLedsFirst")) {
+        return;
+    }
+    minuteLedsFirst = doc["minuteLedsFirst"].as<bool>();
+}
+
 void setup() {
     prefs.begin("extras", false);
     loadSettings();
