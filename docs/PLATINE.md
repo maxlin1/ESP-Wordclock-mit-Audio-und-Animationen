@@ -68,7 +68,6 @@ Andere Hersteller (JLCPCB, PCBWay …) nehmen die `wortuhr-platine-gerber.zip`.
 
 | Teil | Hinweis |
 |---|---|
-| Elko 2200 µF / 16 V | am Anfang des LED-Streifens zwischen +5V und GND (langes Beinchen an +5V); fängt Stromspitzen ab |
 | Lautsprecher 8 Ω, 3 W | an J3 |
 | USB-C-Einbaubuchse 2-polig oder PD-Trigger-Platine (auf 5 V!) + Netzteil 5 V, ≥ 3 A | an J4 |
 | microSD-Karte bis 32 GB, FAT32 | für den DFPlayer |
