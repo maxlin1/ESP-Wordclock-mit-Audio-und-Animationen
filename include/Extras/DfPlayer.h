@@ -43,6 +43,8 @@ private:
 
     static constexpr uint8_t QUEUE_SIZE = 16;
     static constexpr uint16_t MIN_COMMAND_GAP_MS = 80;
+    // Time the module needs after a reset command to read the SD card.
+    static constexpr uint16_t RESET_SETTLE_MS = 2000;
     static constexpr uint16_t START_TIMEOUT_MS = 1500;
     static constexpr uint16_t NO_BUSY_PIN_TRACK_MS = 1300;
     static constexpr uint32_t MAX_TRACK_MS = 15UL * 60UL * 1000UL;
@@ -65,6 +67,7 @@ private:
     uint16_t playingTrack = 0;
     uint8_t idleReads = 0;
     bool volumeSent = false;
+    bool eqPending = false;
 };
 
 #endif
