@@ -3,6 +3,7 @@
 #include "Render/ColorMatrix.h"
 #include "Render/DisplayPolicy.h"
 #include "Render/SpecialEvents.h"
+#include "Transitions/RandomTransitionBag.h"
 #include "Transitions/TransitionType.h"
 
 class Transition;
@@ -57,6 +58,7 @@ private:
     Transition *m_transition = nullptr;
     Transition_t m_type = NO_TRANSITION;
     Transition_t m_randomPick = ROLL_UP;
+    RandomTransitionBag m_randomBag;
 
     // The clock work has put a clock face into the front matrix. Until then
     // the buffer holds whatever the boot sequence or another mode left there.

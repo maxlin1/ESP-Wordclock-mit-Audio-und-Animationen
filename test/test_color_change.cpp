@@ -40,6 +40,7 @@ FakeClockType *usedClockType = &clockType;
 GLOBAL G;
 ColorStage colorStage;
 uint8_t frontWordId[MAX_ROW_SIZE][MAX_COL_SIZE];
+bool minuteLedsFirst = true; // MINUTE_LEDS_FIRST, see ExtrasConfig.h
 
 namespace {
 

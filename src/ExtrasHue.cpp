@@ -308,7 +308,11 @@ bool handleHttp(WiFiClient &client, const String &url, int contentLength) {
 
 void loop(bool on, const String &name) {
     enabled = on;
-    lightName = name.length() > 0 ? name : String("Wortuhr");
+    // Called on every loop pass: only touch the heap when the name changed.
+    if (name.length() > 0 ? !lightName.equals(name)
+                          : !lightName.equals("Wortuhr")) {
+        lightName = name.length() > 0 ? name : String("Wortuhr");
+    }
 
     if (!enabled || WiFi.status() != WL_CONNECTED) {
         if (udpOpen) {

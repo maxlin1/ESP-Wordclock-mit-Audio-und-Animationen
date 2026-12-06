@@ -20,6 +20,7 @@
 GLOBAL G = {};
 uint32_t frontMatrix[MAX_ROW_SIZE] = {0};
 uint8_t frontWordId[MAX_ROW_SIZE][MAX_COL_SIZE] = {{WORD_ID_NONE}};
+bool minuteLedsFirst = true; // MINUTE_LEDS_FIRST, see ExtrasConfig.h
 
 #include "AllLayouts.gen.h"
 
