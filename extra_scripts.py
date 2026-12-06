@@ -109,11 +109,12 @@ subprocess.check_call([
 ])
 
 #
-# version of the extras for the web page (git commit of this build)
+# version of the extras for the web page: the release tag (v1.0.0), after it
+# "v1.0.0-3-gabc1234" for later commits, or the commit if there is no tag
 #
 try:
     build = subprocess.check_output(
-        ["git", "rev-parse", "--short", "HEAD"],
+        ["git", "describe", "--tags", "--match", "v*", "--always"],
         cwd=env.subst("$PROJECT_DIR"),
         stderr=subprocess.DEVNULL,
     ).decode().strip()

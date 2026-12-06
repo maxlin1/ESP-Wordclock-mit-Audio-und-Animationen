@@ -144,6 +144,8 @@ esptool.py --chip esp32 write_flash 0x0 wortuhr-esp32-komplett.bin
 
 Neue Versionen erscheinen unter **[Releases](https://github.com/maxlin1/ESP-Wordclock-mit-Audio-und-Animationen/releases/latest)** als **`wortuhr-esp32-update.bin`**. Auf der Webseite der Uhr unter **Einstellungen → Firmware-Update** die Datei auswählen und **„Update starten“** klicken – die Seite zeigt den Fortschritt und lädt sich nach dem Neustart selbst neu. (Notfalls geht es über die einfache Seite `http://<IP-der-Uhr>:81/update`.)
 
+Feste Versionen heißen `v1.0.0`, `v1.1.0` usw., ihre Änderungen stehen im **[CHANGELOG](CHANGELOG.md)**. Daneben gibt es das Release **„firmware“** mit dem jeweils neuesten Stand. Welche Version auf der Uhr läuft, steht unter **Einstellungen → Firmware-Update**.
+
 Nach einem Update mit neuen Home-Assistant-Funktionen einmal **Smart Home → MQTT → „Sende HA Discovery“** klicken.
 
 Neuerungen vom Original-Projekt holt man auf GitHub mit **„Sync fork“** in diesen Fork; danach wird die Firmware automatisch neu gebaut.
