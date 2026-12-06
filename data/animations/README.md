@@ -5,6 +5,11 @@ Die Dateien `ani_*.json` in diesem Ordner stammen aus dem Projekt
 `github.com/manfred-hofmann/Wortuhr_ESP8266`) und stehen unter der
 **GNU General Public License v3**.
 
+Ausnahme: `ani_ADVENT1.json` bis `ani_ADVENT4.json` (Adventskranz mit 1–4
+brennenden Kerzen) sind für dieses Projekt neu entstanden, ebenfalls unter
+der GPLv3. Sie laufen automatisch an den Adventssonntagen (Schalter
+„Adventskranz“ bei den Ereignissen).
+
 Beim Bauen der Firmware wandelt `tools/convert_animations.py` alle Dateien in
 `include/Extras/AnimationData.gen.h` um. Die Animationen werden damit fest in
 die Firmware eingebaut, ein Dateisystem auf der Uhr ist nicht nötig.

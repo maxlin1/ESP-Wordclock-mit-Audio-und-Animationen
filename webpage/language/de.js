@@ -503,6 +503,8 @@ let TRANSLATION_DE_DE = {
 			"h2": "Ereignisse",
 			"help": "Am eingestellten Tag zeigt die Uhr zur gewählten Uhrzeit die Animation, den Lauftext und spielt den Ton ab – auf Wunsch wiederholt. Ist ein Jahr eingetragen, wird „YY“ im Text durch das Alter ersetzt.",
 			"enabled": "Ereignisse anzeigen",
+			"advent": "Adventskranz",
+			"advent-help": "An den vier Adventssonntagen zeigt die Uhr von 8 bis 20 Uhr alle zwei Stunden einen Adventskranz mit 1 bis 4 brennenden Kerzen, „Schönen 2. Advent!“ und ein Weihnachtslied. Die Termine rechnet die Uhr jedes Jahr selbst aus. Ein eigenes Ereignis am selben Tag hat Vorrang.",
 			"add": "+ Ereignis",
 			"save": "Speichern",
 			"import": "events.json importieren",
