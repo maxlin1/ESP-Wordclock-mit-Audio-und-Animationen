@@ -254,7 +254,7 @@ let TRANSLATION_NL = {
 		},
 		"hardware-pins": {
 			"h2": "Hardware-pinnen",
-			"help": "Hier kunnen de GPIO-pin voor de LED-strip en de hardwareknoppen worden ingesteld. Let erop dat het GPIO-nummer moet worden gebruikt en niet het label dat op het board is gedrukt. Voor de ESP8266 is de RX-pin de standaard en deze wordt ook aanbevolen.",
+			"help": "Hier kunnen de GPIO-pin voor de LED-strip en de hardwareknoppen worden ingesteld. Let erop dat het GPIO-nummer moet worden gebruikt en niet het label dat op het board is gedrukt.",
 			"led-pin": "LED-strip",
 			"power-button": "Powerknop",
 			"mode-button": "Modeknop",

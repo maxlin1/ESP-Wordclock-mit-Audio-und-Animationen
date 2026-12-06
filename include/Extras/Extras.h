@@ -7,7 +7,7 @@
  * BME280/BMP280 sensor. Everything can be controlled on the clock's web page
  * (JSON API on port 81, see Extras.cpp) and via MQTT / Home Assistant.
  *
- * On boards without extras (ESP8266) all functions are empty.
+ * On boards without extras (ESP32-C3) all functions are empty.
  */
 
 #include "../ExtrasConfig.h"

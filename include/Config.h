@@ -7,12 +7,12 @@
 // PIN Configuration
 //--------------------------------------------------------------------------
 // Fork default: GPIO 5 = pin "D8" of an ESP32 D1 mini (see ExtrasConfig.h)
-#define LED_PIN 5 // Use direct pin number (ESP8266 currently unsupported)
+#define LED_PIN 5 // Use direct pin number
 // Use GPIO 0-39, or 255 to disable an individual hardware button.
 // Buttons switch to GND (internal pull-up). Fork default: the button
 // connector of docs/PLATINE.md, D4 / D6 / D7 of an ESP32 D1 mini. Without
 // buttons the pins simply stay unconnected.
-#if defined(ESP32) && !defined(CONFIG_IDF_TARGET_ESP32C3)
+#if !defined(CONFIG_IDF_TARGET_ESP32C3)
 #define POWER_BUTTON_PIN 16 // D4
 #define MODE_BUTTON_PIN 19  // D6
 #define SPEED_BUTTON_PIN 23 // D7
@@ -29,10 +29,6 @@
 // ESP32-C3: use direct pin numbers
 #define SDA_PIN_ESP32C3 255
 #define SCL_PIN_ESP32C3 255
-
-// ESP8266
-#define SDA_PIN_ESP8266 D2
-#define SCL_PIN_ESP8266 D1
 
 //--------------------------------------------------------------------------
 // Front panel layout

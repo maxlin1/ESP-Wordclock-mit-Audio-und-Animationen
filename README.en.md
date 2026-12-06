@@ -1,3 +1,5 @@
+> **Note:** This fork supports the ESP32 only. The ESP8266 is no longer supported; mentions of it below describe the original ESPWortuhr project.
+
 ![GitHub release (with filter)](https://img.shields.io/github/v/release/ESPWortuhr/Multilayout-ESP-Wordclock)
 ![GitHub all releases](https://img.shields.io/github/downloads/ESPWortuhr/Multilayout-ESP-Wordclock/total)
 ![Platform](https://img.shields.io/badge/platform-ESP8266%20%7C%20ESP32%20%7C%20ESP32--C3-blue)

@@ -1,13 +1,5 @@
 #include <Arduino.h>
 #include <ArduinoJson.h>
-#ifdef ESP8266
-#include <ESP8266HTTPUpdateServer.h>
-#include <ESP8266WebServer.h>
-#include <ESP8266WiFi.h>
-#include <ESP8266mDNS.h>
-#include <coredecls.h>
-#include <sntp.h>
-#elif defined(ESP32)
 #include <ESPmDNS.h>
 #include <HTTPUpdateServer.h>
 #include <Preferences.h>
@@ -15,7 +7,6 @@
 #include <WebServer.h>
 #include <WiFi.h>
 #include <esp_sntp.h>
-#endif
 
 #include "Config.h"
 
@@ -41,13 +32,8 @@ ClockType *usedClockType = nullptr;
 WiFiClient client;
 
 //--OTA--
-#ifdef ESP8266
-ESP8266WebServer httpServer(81);
-ESP8266HTTPUpdateServer httpUpdater;
-#elif defined(ESP32)
 WebServer httpServer(81);
 HTTPUpdateServer httpUpdater;
-#endif
 //--OTA--
 
 // Timezone from
@@ -108,11 +94,7 @@ constexpr uint8_t POWER_CYCLE_RESET_LIMIT = 5;
 constexpr uint8_t CAPTIVE_PORTAL_POWER_CYCLE_COUNT = 3;
 constexpr uint8_t FACTORY_RESET_POWER_CYCLE_COUNT = 6;
 
-#ifdef ESP8266
-constexpr uint8_t MAX_HARDWARE_PIN = 16;
-#else
 constexpr uint8_t MAX_HARDWARE_PIN = 39;
-#endif
 } // namespace
 
 static_assert(sizeof(G) < EEPROM_SIZE,
@@ -122,13 +104,8 @@ uint16_t powerCycleCount = 0; // Variable to store power cycle count
 
 //------------------------------------------------------------------------------
 
-#if defined(ESP32)
 void time_is_set(struct timeval *tv) {
     const time_t utc = tv != nullptr ? tv->tv_sec : time(nullptr);
-#else
-void time_is_set() {
-    const time_t utc = time(nullptr);
-#endif
     if (externalRTC) {
         RTC.adjust(DateTime(utc));
     }
@@ -141,11 +118,7 @@ void time_is_set() {
         const ip_addr_t *ip_addr = sntp_getserver(0);
 
         if (ip_addr != nullptr) {
-#ifdef ESP8266
-            origin = IPAddress(ip_addr->addr).toString();
-#elif defined(ESP32)
             origin = IPAddress(ip_addr->u_addr.ip4.addr).toString();
-#endif
         } else {
             origin = "SNTP";
         }
@@ -286,7 +259,7 @@ void applyTimezone() {
 // them the board's button pins once, unless one of these pins is already in
 // use. Unconnected button pins do nothing (internal pull-up).
 void migrateButtonPins() {
-#if defined(ESP32) && !defined(CONFIG_IDF_TARGET_ESP32C3)
+#if !defined(CONFIG_IDF_TARGET_ESP32C3)
     Preferences migration;
     migration.begin("migrate", false);
     if (migration.getBool("buttons", false)) {
@@ -809,11 +782,7 @@ void setup() {
         Serial.println("No external real-time clock found");
         externalRTC = false;
     }
-#ifdef ESP8266
-    settimeofday_cb(time_is_set);
-#elif defined(ESP32)
     sntp_set_time_sync_notification_cb(time_is_set);
-#endif
 
     //-------------------------------------
     // Start WiFi
@@ -882,13 +851,8 @@ void setup() {
     Serial.println("ESP Wordclock");
     Serial.printf("Version         : %s\n", VERSION);
 
-#ifdef ESP8266
-    Serial.printf("Chip ID         : %08X\n", ESP.getChipId());
-    Serial.printf("CPU Speed       : %u MHz \n\n", ESP.getCpuFreqMHz());
-#elif defined(ESP32)
     Serial.printf("Chip ID         : %08X\n", (uint32_t)ESP.getEfuseMac());
     Serial.printf("CPU Speed       : %u MHz \n\n", getCpuFrequencyMhz());
-#endif
 
     Serial.printf("Flash Size : %u KByte\n", ESP.getFlashChipSize() / 1024);
     Serial.printf("Flash ide Speed : %u\n\n", ESP.getFlashChipSpeed());
@@ -907,9 +871,7 @@ void setup() {
     // Auto brightness
     //-------------------------------------
 
-#if defined(ESP32)
     analogReadResolution(10);
-#endif
 
     // Find BH1750 and initialize if available else fallback to LDR if available
     byte bh1750Address = i2cBus::findBH1750Address(G.i2cSdaPin, G.i2cSclPin);
@@ -980,9 +942,6 @@ void loop() {
     // Network
     //------------------------------------------------
     network.loop();
-#ifdef ESP8266
-    MDNS.update();
-#endif
     httpServer.handleClient();
 
     //------------------------------------------------

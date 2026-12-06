@@ -7,11 +7,7 @@
 #include "WordClockTypes/ClockType.hpp"
 #include <Arduino.h>
 #include <ArduinoJson.h>
-#ifdef ESP8266
-#include <ESP8266WiFi.h>
-#elif defined(ESP32)
 #include <WiFi.h>
-#endif
 
 extern ClockType *usedClockType;
 extern Led led;
@@ -81,12 +77,7 @@ bool OpenWMap::requestDue() const {
 
 bool OpenWMap::connectToServer() {
     if (static_cast<uint32_t>(serverIp) == 0) {
-#ifdef ESP8266
-        const int resolved =
-            WiFi.hostByName(server, serverIp, connectTimeoutMs);
-#else
         const int resolved = WiFi.hostByName(server, serverIp);
-#endif
         if (resolved != 1) {
             serverIp = IPAddress();
             Serial.println("DNS lookup for Openweathermap.org failed");
@@ -94,12 +85,7 @@ bool OpenWMap::connectToServer() {
         }
     }
 
-#ifdef ESP8266
-    weatherClient.setTimeout(connectTimeoutMs);
-    const bool ok = weatherClient.connect(serverIp, 80);
-#else
     const bool ok = weatherClient.connect(serverIp, 80, connectTimeoutMs);
-#endif
     if (!ok) {
         serverIp = IPAddress();
         Serial.println("Connection to Openweathermap.org failed");
