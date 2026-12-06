@@ -178,6 +178,7 @@
 		settings.hourAnimation = byId("hour-animation").value;
 
 		settings.events = byId("events-enabled").checked;
+		settings.advent = byId("advent-enabled").checked;
 
 		settings.sound = byId("sound-enabled").checked;
 		settings.volume = Number(byId("sound-volume").value);
@@ -330,6 +331,7 @@
 
 		// events
 		byId("events-enabled").checked = settings.events;
+		byId("advent-enabled").checked = settings.advent !== false;
 
 		// sound (settings)
 		byId("sound-enabled").checked = settings.sound;

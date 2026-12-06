@@ -503,6 +503,8 @@ let TRANSLATION_EN_US = {
 			"h2": "Events",
 			"help": "On the given day the clock shows the animation and the scrolling text and plays the sound at the chosen time – repeated if you like. If a year is entered, “YY” in the text is replaced by the age.",
 			"enabled": "Show events",
+			"advent": "Advent wreath",
+			"advent-help": "On the four Sundays of Advent the clock shows an Advent wreath with 1 to 4 burning candles, a greeting and a Christmas song every two hours from 8 am to 8 pm. The dates are calculated every year. An own event on the same day takes priority.",
 			"add": "+ Event",
 			"save": "Save",
 			"import": "Import events.json",

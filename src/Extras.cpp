@@ -6,6 +6,7 @@
 #include "WordClockState.h"
 #include "WordClockTypes/ClockType.hpp"
 
+#include "Extras/Advent.h"
 #include "Extras/AnimationPlayer.h"
 #include "Extras/Bme280.h"
 #include "Extras/DfPlayer.h"
@@ -106,6 +107,7 @@ struct Settings {
     // (also at other minutes), "*" = random animation, otherwise a name.
     String hourAnimation = "Z";
     bool events = true;
+    bool advent = true; // advent wreath on the four Advent Sundays
     bool startupSound = true;
     uint8_t rxPin = EXTRAS_DFPLAYER_RX_PIN;
     uint8_t txPin = EXTRAS_DFPLAYER_TX_PIN;
@@ -624,23 +626,62 @@ void runEvent(const Event &e, const struct tm &tm) {
               AnimationPlayer::find(e.post.c_str()), e.sound);
 }
 
+bool eventDueAt(const Event &e, uint16_t minuteOfDay) {
+    const uint16_t start = e.hour * 60 + e.minute;
+    const uint16_t end = e.endHour * 60 + e.endMinute;
+    if (minuteOfDay < start || minuteOfDay > end) {
+        return false;
+    }
+    return e.interval == 0 ? minuteOfDay == start
+                           : (minuteOfDay - start) % e.interval == 0;
+}
+
+// The Advent Sundays move every year, so they are not in the event list but
+// built here: wreath with 1 ... 4 burning candles, every 2 hours from 8:00 to
+// 20:00 with a Christmas sound. An own event on the same day wins.
+const Event *adventEvent(const struct tm &tm) {
+    const uint8_t n = adventSunday(tm.tm_mon + 1, tm.tm_mday, tm.tm_wday);
+    if (!cfg.advent || n == 0) {
+        return nullptr;
+    }
+    static Event e;
+    char name[8];
+    snprintf(name, sizeof(name), "ADVENT%u", n);
+    char text[24];
+    snprintf(text, sizeof(text), "Schönen %u. Advent!", n);
+    e.month = tm.tm_mon + 1;
+    e.day = tm.tm_mday;
+    e.text = text;
+    e.sound = 3002; // random Christmas song
+    e.pre = name;
+    e.post = name;
+    e.hour = 8;
+    e.minute = 0;
+    e.endHour = 20;
+    e.endMinute = 0;
+    e.interval = 120;
+    return &e;
+}
+
 const Event *dueEvent(const struct tm &tm) {
     if (!cfg.events) {
         return nullptr;
     }
     const uint16_t minuteOfDay = tm.tm_hour * 60 + tm.tm_min;
+    bool ownEventToday = false;
     for (const Event &e : events) {
         if (e.month != tm.tm_mon + 1 || e.day != tm.tm_mday) {
             continue;
         }
-        const uint16_t start = e.hour * 60 + e.minute;
-        const uint16_t end = e.endHour * 60 + e.endMinute;
-        if (minuteOfDay < start || minuteOfDay > end) {
-            continue;
-        }
-        if (e.interval == 0 ? minuteOfDay == start
-                            : (minuteOfDay - start) % e.interval == 0) {
+        ownEventToday = true;
+        if (eventDueAt(e, minuteOfDay)) {
             return &e;
+        }
+    }
+    if (!ownEventToday) {
+        const Event *advent = adventEvent(tm);
+        if (advent != nullptr && eventDueAt(*advent, minuteOfDay)) {
+            return advent;
         }
     }
     return nullptr;
@@ -778,10 +819,12 @@ void onNewMinute(const struct tm &tm) {
         snprintf(name, sizeof(name), "Z%02d%02d", tm.tm_hour, tm.tm_min);
         playAnimation(name);
     } else if (tm.tm_min == 0 && cfg.hourAnimation == "*") {
-        // random animation, but not the time animations "Zhhmm"
+        // random animation, but not the time animations "Zhhmm" and not the
+        // advent wreath (which belongs to the Advent Sundays)
         for (uint8_t tries = 0; tries < 20; tries++) {
             const uint8_t i = random(0, AnimationPlayer::count());
-            if (AnimationPlayer::name(i)[0] != 'Z') {
+            const char *name = AnimationPlayer::name(i);
+            if (name[0] != 'Z' && strncmp(name, "ADVENT", 6) != 0) {
                 startShow(i, "", -1, 0);
                 break;
             }
@@ -813,6 +856,7 @@ void settingsToJson(JsonObject o) {
     }
     o["hourAnimation"] = cfg.hourAnimation;
     o["events"] = cfg.events;
+    o["advent"] = cfg.advent;
     o["startupSound"] = cfg.startupSound;
     o["rxPin"] = cfg.rxPin;
     o["txPin"] = cfg.txPin;
@@ -864,6 +908,7 @@ void settingsFromJson(JsonObjectConst o) {
         cfg.hourAnimation = (o["timeAnimations"] | false) ? "Z" : "";
     }
     cfg.events = o["events"] | cfg.events;
+    cfg.advent = o["advent"] | cfg.advent;
     cfg.startupSound = o["startupSound"] | cfg.startupSound;
     cfg.rxPin = pinOrNone(o["rxPin"], cfg.rxPin);
     cfg.txPin = pinOrNone(o["txPin"], cfg.txPin);
@@ -1632,6 +1677,9 @@ bool mqttHandle(const String &fullTopic, const char *payload) {
     } else if (key == "events" && parseOnOff(payload, value)) {
         cfg.events = value;
         changed = true;
+    } else if (key == "advent" && parseOnOff(payload, value)) {
+        cfg.advent = value;
+        changed = true;
     } else if (key == "quiet" && parseOnOff(payload, value)) {
         cfg.quiet = value;
         changed = true;
@@ -1709,6 +1757,7 @@ void mqttAddDiscovery(JsonObject cmps, const String &id, const String &base) {
     addSwitch(cmps, id, base, "sound", "Sound", "mdi:volume-high");
     addSwitch(cmps, id, base, "chime", "Stundengong", "mdi:bell-ring");
     addSwitch(cmps, id, base, "events", "Ereignisse", "mdi:calendar-star");
+    addSwitch(cmps, id, base, "advent", "Adventskranz", "mdi:candle");
     addSwitch(cmps, id, base, "quiet", "Nachtruhe", "mdi:sleep");
 
     {
@@ -1860,11 +1909,12 @@ void mqttPublishState() {
     if (!mqttClient.connected()) {
         return;
     }
-    StaticJsonDocument<768> doc;
+    StaticJsonDocument<1024> doc;
     doc["sound"] = onOff(cfg.sound);
     doc["chime"] = onOff(cfg.chime);
     doc["hour_animation"] = hourAnimationLabel();
     doc["events"] = onOff(cfg.events);
+    doc["advent"] = onOff(cfg.advent);
     doc["quiet"] = onOff(cfg.quiet);
     doc["volume"] = cfg.volume;
     doc["chime_sound"] = todaysChimeName();
