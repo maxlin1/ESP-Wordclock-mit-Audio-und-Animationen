@@ -32,10 +32,16 @@ void DfPlayer::begin(uint8_t rxPin, uint8_t txPin, uint8_t busy) {
     started = true;
     lastCommand = millis();
 
-    // The module needs a moment after power-up before it accepts commands.
+    // The module keeps its power when only the ESP restarts (firmware
+    // update, reset button). While the ESP reboots its TX line floats and
+    // the module can pick up garbage and stop responding until it is power
+    // cycled. A reset command brings it back into a known state; then it
+    // needs a moment to read the SD card. loop() sends nothing until then,
+    // so the start-up sound simply comes a little later.
     delay(300);
-    sendCommand(CMD_SET_EQ, 0);
-    delay(MIN_COMMAND_GAP_MS);
+    sendCommand(CMD_RESET, 0);
+    lastCommand = millis() + RESET_SETTLE_MS;
+    eqPending = true;
     Serial.printf("DFPlayer: started (RX %u, TX %u, BUSY %u)\n", rxPin, txPin,
                   busyPin);
 }
@@ -132,7 +138,8 @@ void DfPlayer::reset() {
     lastVolume = 255;
     if (started) {
         sendCommand(CMD_RESET, 0);
-        lastCommand = millis() + 2000; // module reboots, keep quiet
+        lastCommand = millis() + RESET_SETTLE_MS; // module reboots, keep quiet
+        eqPending = true;
     }
 }
 
@@ -150,6 +157,12 @@ void DfPlayer::loop() {
     }
     const uint32_t now = millis();
     if (static_cast<int32_t>(now - lastCommand) < MIN_COMMAND_GAP_MS) {
+        return;
+    }
+
+    if (eqPending) {
+        eqPending = false;
+        sendCommand(CMD_SET_EQ, 0);
         return;
     }
 
