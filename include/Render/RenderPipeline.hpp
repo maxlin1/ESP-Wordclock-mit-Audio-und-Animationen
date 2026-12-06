@@ -93,9 +93,7 @@ Transition_t RenderPipeline::configuredType() {
     }
 
     if (m_matrixChanged) {
-        m_randomPick = static_cast<Transition_t>(
-            random(Transition::transitionTypeFirst,
-                   Transition::transitionTypeLast + 1));
+        m_randomPick = m_randomBag.next();
     }
     return m_randomPick;
 }
