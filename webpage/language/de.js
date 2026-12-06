@@ -6,12 +6,7 @@ let TRANSLATION_DE_DE = {
 		"language": {
 			"label": "Sprache",
 			"de": "🇩🇪 Deutsch",
-			"en": "🇬🇧 Englisch",
-			"nl": "🇳🇱 Niederländisch",
-			"es": "🇪🇸 Spanisch",
-			"it": "🇮🇹 Italienisch",
-			"hu": "🇭🇺 Ungarisch",
-			"ru": "🇷🇺 Russisch"
+			"en": "🇬🇧 Englisch"
 		}
 	},
 	"connection-lost": {
