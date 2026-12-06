@@ -205,6 +205,23 @@ bool RenderPipeline::hasMinuteChanged() const { return m_minuteChanged; }
 
 //------------------------------------------------------------------------------
 
+void RenderPipeline::skipNextTransition() {
+    m_skipStart = true;
+    m_skipStartSince = millis();
+}
+
+// The face change that follows an animation is picked up within a few loop
+// passes. If none comes (an animation started by hand, the time did not
+// change), the request expires so the next regular change animates again.
+bool RenderPipeline::skippingStart() {
+    if (m_skipStart && millis() - m_skipStartSince > 3000) {
+        m_skipStart = false;
+    }
+    return m_skipStart;
+}
+
+//------------------------------------------------------------------------------
+
 void RenderPipeline::applyDisplayAction(const DisplayAction &action,
                                         uint8_t minute) {
     // Led::set() only ever runs for the word clock, so reaching here means the
@@ -221,7 +238,7 @@ void RenderPipeline::applyDisplayAction(const DisplayAction &action,
 
     m_redrawPending = true;
 
-    if (action.startTransition) {
+    if (action.startTransition && !skippingStart()) {
         // The object may not exist yet; loop() starts the animation as soon as
         // it does.
         m_startPending = true;
@@ -365,12 +382,17 @@ void RenderPipeline::transitionStep(struct tm &tm) {
 
     if (transitionSettingsChanged() || m_startPending) {
         m_startPending = false;
-        m_transition->start();
+        // RANDOM picks a new effect with every face change, which counts as
+        // a settings change: skip that start too after an animation.
+        if (!skippingStart()) {
+            m_transition->start();
+        }
         changed = true;
     }
 
     if (m_matrixChanged) {
         m_matrixChanged = false;
+        m_skipStart = false; // the new face is in, nothing left to skip
         renderFace();
         m_transition->advanceTo(m_face, m_foreground, m_background);
         changed = true;
