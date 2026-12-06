@@ -6,12 +6,7 @@ let TRANSLATION_DE_DE = {
 		"language": {
 			"label": "Sprache",
 			"de": "🇩🇪 Deutsch",
-			"en": "🇬🇧 Englisch",
-			"nl": "🇳🇱 Niederländisch",
-			"es": "🇪🇸 Spanisch",
-			"it": "🇮🇹 Italienisch",
-			"hu": "🇭🇺 Ungarisch",
-			"ru": "🇷🇺 Russisch"
+			"en": "🇬🇧 Englisch"
 		}
 	},
 	"connection-lost": {
@@ -257,7 +252,7 @@ let TRANSLATION_DE_DE = {
 		},
 		"hardware-pins": {
 			"h2": "Hardware-Pins",
-			"help": "Hier können der GPIO-Pin für den LED-Streifen sowie die Hardware-Tasten eingestellt werden. Dabei ist zu beachten, dass die GPIO-Nummer und nicht die aufgedruckte Board-Bezeichnung verwendet werden muss. Für den ESP8266 ist der RX-Pin der Standard, dieser wird auch empfohlen.",
+			"help": "Hier können der GPIO-Pin für den LED-Streifen sowie die Hardware-Tasten eingestellt werden. Dabei ist zu beachten, dass die GPIO-Nummer und nicht die aufgedruckte Board-Bezeichnung verwendet werden muss.",
 			"led-pin": "LED-Streifen",
 			"power-button": "Power-Taste",
 			"mode-button": "Mode-Taste",

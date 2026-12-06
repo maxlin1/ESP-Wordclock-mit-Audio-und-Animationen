@@ -14,11 +14,6 @@ module.exports = [
 				module: "writable",
 				TRANSLATION_DE_DE: "readonly",
 				TRANSLATION_EN_US: "readonly",
-				TRANSLATION_NL: "readonly",
-				TRANSLATION_IT: "readonly",
-				TRANSLATION_ES: "readonly",
-				TRANSLATION_HU: "readonly",
-				TRANSLATION_RU: "readonly",
 				i18next: "readonly",
 				isLocalEnvironment: "readonly"
 			}

@@ -5,7 +5,7 @@
  * of Manfred Hofmann's Wortuhr_mp3, events and the BME280 sensor.
  *
  * The settings are stored by the web server on port 81 (/api/extras). If it
- * cannot be reached (e.g. ESP8266 firmware), all extras stay hidden.
+ * cannot be reached (e.g. ESP32-C3 firmware), all extras stay hidden.
  */
 (function() {
 
@@ -782,7 +782,7 @@
 		try {
 			await loadExtras();
 		} catch (error) {
-			// No extras on this clock (e.g. ESP8266): keep everything hidden.
+			// No extras on this clock (e.g. ESP32-C3): keep everything hidden.
 			console.debug("extras: not available", error);
 			return;
 		}

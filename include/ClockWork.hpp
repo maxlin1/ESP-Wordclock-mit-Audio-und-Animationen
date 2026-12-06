@@ -283,26 +283,7 @@ void ClockWork::initLedStrip(uint8_t num) {
         return;
     }
 
-#ifdef ESP8266
-    if (num == Grbw) {
-        if (G.hardwarePins.led == LED_PIN) {
-            activeLedStrip =
-                new RgbwLedStripAdapter<Neo800KbpsMethod>(ledCount);
-        } else {
-            activeLedStrip =
-                new RgbwLedStripAdapter<NeoEsp8266BitBangWs2812xMethod>(
-                    ledCount, G.hardwarePins.led);
-        }
-    } else if (G.hardwarePins.led == LED_PIN) {
-        activeLedStrip = new RgbLedStripAdapter<Neo800KbpsMethod>(ledCount);
-    } else {
-        activeLedStrip = new RgbLedStripAdapter<NeoEsp8266BitBangWs2812xMethod>(
-            ledCount, G.hardwarePins.led);
-    }
-#else
-#if defined(ESP32)
     pinMode(G.hardwarePins.led, OUTPUT);
-#endif
     if (num == Grbw) {
         activeLedStrip = new RgbwLedStripAdapter<NeoEsp32Rmt0Ws2812xMethod>(
             ledCount, G.hardwarePins.led);
@@ -310,7 +291,6 @@ void ClockWork::initLedStrip(uint8_t num) {
         activeLedStrip = new RgbLedStripAdapter<NeoEsp32Rmt0Ws2812xMethod>(
             ledCount, G.hardwarePins.led);
     }
-#endif
 }
 
 //------------------------------------------------------------------------------

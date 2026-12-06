@@ -152,7 +152,7 @@ public:
 
 /*
  * The colorizers are stateless and preallocated: no heap traffic when the mode
- * changes, which on the ESP8266 would otherwise happen on every settings edit.
+ * changes, which would otherwise happen on every settings edit.
  */
 inline IColorizer *colorizerFor(uint8_t mode) {
     static SolidColorizer solid;

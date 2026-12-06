@@ -13,11 +13,7 @@
 #include <PubSubClient.h>
 #include <WiFiClient.h>
 
-#ifdef ESP8266
-#include <ESP8266WiFi.h>
-#elif defined(ESP32)
 #include <WiFi.h>
-#endif
 
 // EEPROMAnything.h defines its functions in the header (still part of the unity
 // build), so it cannot be included in a second TU without multiple definitions.
@@ -90,25 +86,15 @@ static bool connectToBroker() {
     }
 
     IPAddress brokerIp;
-#ifdef ESP8266
-    const int resolved =
-        WiFi.hostByName(G.mqtt.serverAdress, brokerIp, MQTT_CONNECT_TIMEOUT_MS);
-#else
     const int resolved = WiFi.hostByName(G.mqtt.serverAdress, brokerIp);
-#endif
     if (resolved != 1) {
         Serial.println("MQTT: DNS lookup for broker failed");
         mqttFailure = "server-not-found";
         return false;
     }
 
-#ifdef ESP8266
-    client.setTimeout(MQTT_CONNECT_TIMEOUT_MS);
-    const bool ok = client.connect(brokerIp, G.mqtt.port);
-#else
     const bool ok =
         client.connect(brokerIp, G.mqtt.port, MQTT_CONNECT_TIMEOUT_MS);
-#endif
     if (!ok) {
         Serial.println("MQTT: Connection to broker failed");
         mqttFailure = "unreachable";
@@ -555,7 +541,7 @@ false if the MQTT user array is not empty.
 
 /* Description:
 
-This function initializes an MQTT client connection on an ESP8266 device using
+This function initializes an MQTT client connection using
 the PubSubClient library. It sets up the MQTT client with the provided MQTT
 server address, port, client ID, and other optional parameters such as user
 credentials and topic subscription.

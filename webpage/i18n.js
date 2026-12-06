@@ -9,27 +9,14 @@ i18next.init({
 		cookieMinutes: 172800 // 120 days
 	},
 	fallbackLng: ["en"],
+	supportedLngs: ["de", "en"],
+	nonExplicitSupportedLngs: true,
 	resources: {
 		en: {
 			translation: TRANSLATION_EN_US
 		},
 		de: {
 			translation: TRANSLATION_DE_DE
-		},
-		nl: {
-			translation: TRANSLATION_NL
-		},
-		it: {
-			translation: TRANSLATION_IT
-		},
-		es: {
-			translation: TRANSLATION_ES
-		},
-		hu: {
-			translation: TRANSLATION_HU
-		},
-		ru: {
-			translation: TRANSLATION_RU
 		}
 	}
 }, (error) => {

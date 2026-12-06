@@ -4,8 +4,8 @@
  * Settings for the "Extras" of this fork: DFPlayer Mini sound, the animations
  * from Manfred Hofmann's Wortuhr_mp3 project and a BME280/BMP280 sensor.
  *
- * The extras are only built for ESP32 boards. On the ESP8266 the firmware is
- * identical to the upstream ESPWortuhr project.
+ * This fork supports ESP32 boards only. The extras need a classic ESP32; on an
+ * ESP32-C3 they are not built yet.
  *
  * Default pins match an "ESP32 D1 mini" plugged into a board that was built
  * for a WeMos D1 mini running Manfred Hofmann's firmware:
@@ -30,7 +30,7 @@
 #include <Arduino.h> // defines ESP32 / CONFIG_IDF_TARGET_*
 
 // Classic ESP32 only (the default pins do not exist on the ESP32-C3).
-#if defined(ESP32) && !defined(CONFIG_IDF_TARGET_ESP32C3)
+#if !defined(CONFIG_IDF_TARGET_ESP32C3)
 #define EXTRAS_ENABLED 1
 #else
 #define EXTRAS_ENABLED 0

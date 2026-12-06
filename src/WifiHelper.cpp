@@ -28,21 +28,8 @@ void logDisconnected(int reason) {
     Serial.printf("[WiFi] connection lost (reason %d)\n", reason);
 }
 
-#ifdef ESP8266
-WiFiEventHandler gotIpHandler;
-WiFiEventHandler disconnectedHandler;
-#endif
-
 void registerWifiEventLogging() {
     wifiConnected = WiFi.isConnected();
-#ifdef ESP8266
-    gotIpHandler = WiFi.onStationModeGotIP(
-        [](const WiFiEventStationModeGotIP &event) { logGotIp(event.ip); });
-    disconnectedHandler = WiFi.onStationModeDisconnected(
-        [](const WiFiEventStationModeDisconnected &event) {
-            logDisconnected(event.reason);
-        });
-#elif defined(ESP32)
     WiFi.onEvent(
         [](arduino_event_id_t, arduino_event_info_t info) {
             logGotIp(IPAddress(info.got_ip.ip_info.ip.addr));
@@ -53,7 +40,6 @@ void registerWifiEventLogging() {
             logDisconnected(info.wifi_sta_disconnected.reason);
         },
         ARDUINO_EVENT_WIFI_STA_DISCONNECTED);
-#endif
 }
 
 } // namespace
