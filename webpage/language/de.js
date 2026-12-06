@@ -544,9 +544,9 @@ let TRANSLATION_DE_DE = {
 	},
 	"about": {
 		"h1": "Über",
-		"text-general": "Die Software dieser Wortuhr basiert auf der Wortuhr von <a href='https://web.archive.org/web/20180422160812/http://www.ulrichradig.de/home/index.php/projekte/wort-uhr-neu'>Ulrich Radig (Stand 2019)</a> und wird nun <a href='https://github.com/ESPWortuhr/Wortuhr/graphs/contributors'>von der Community</a> weiterentwickelt auf <a href='https://github.com/ESPWortuhr/Wortuhr'>GitHub</a>.",
+		"text-general": "Diese Firmware ist <a href='https://github.com/maxlin1/ESP-Wordclock-mit-Audio-und-Animationen'>ESP-Wordclock mit Audio und Animationen</a>: Sie verbindet die Wortuhr von <a href='https://github.com/ESPWortuhr/Multilayout-ESP-Wordclock'>ESPWortuhr</a> mit den Funktionen der <b>Wortuhr_mp3 von Manfred Hofmann</b> (Töne und Ansagen, Animationen, Ereignisse, Raumklima) und ergänzt Home Assistant, Alexa und eine eigene Platine. Anleitung, Updates und Fragen gibt es <a href='https://github.com/maxlin1/ESP-Wordclock-mit-Audio-und-Animationen'>auf GitHub</a>.<br><br>ESPWortuhr basiert auf der Wortuhr von <a href='https://web.archive.org/web/20180422160812/http://www.ulrichradig.de/home/index.php/projekte/wort-uhr-neu'>Ulrich Radig (Stand 2019)</a> und wird <a href='https://github.com/ESPWortuhr/Multilayout-ESP-Wordclock/graphs/contributors'>von der Community</a> weiterentwickelt.",
 		"text-update": "Ein Update der Software ist möglich, dazu bitte <a href='update' onmouseover='javascript:event.target.port=81'>auf die Update-Seite wechseln</a>.",
-		"text-license": "Dieses Projekt ist Open-Source-lizenziert unter der <span lang='en'>3-Clause BSD License</span>.",
+		"text-license": "Der Code von ESPWortuhr steht unter der <span lang='en'>3-Clause BSD License</span>. Die Animationen von Manfred Hofmann stehen unter der GPLv3, damit gilt für diese Firmware die GPLv3.",
 		"debug": "Debug-Ausgabe"
 	},
 	"footer": {
