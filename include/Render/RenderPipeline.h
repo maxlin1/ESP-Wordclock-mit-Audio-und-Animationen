@@ -29,6 +29,11 @@ public:
     //--------------------------------------------------------------------------
 
     void loop(struct tm &tm);
+
+    // An animation of the extras (hour animation, event ...) has just ended.
+    // It already was the "transition" to the new time, so the next face
+    // change appears directly instead of with another transition.
+    void skipNextTransition();
     void demoMode(uint8_t &hour, uint8_t &minute, uint8_t second);
 
 private:
@@ -66,6 +71,9 @@ private:
     bool m_matrixChanged = false;
     bool m_redrawPending = false;
     bool m_startPending = false;
+    bool m_skipStart = false;
+    uint32_t m_skipStartSince = 0;
+    bool skippingStart();
     bool m_allocationFailed = false;
 
     uint8_t m_lastMinute = 100;

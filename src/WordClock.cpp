@@ -969,8 +969,15 @@ void loop() {
     extras::loop();
 
     // While an animation is shown the clock must not draw.
+    static bool extrasHadDisplay = false;
     if (extras::ownsDisplay()) {
+        extrasHadDisplay = true;
         return;
+    }
+    if (extrasHadDisplay) {
+        // The animation was the transition, no second one on top of it.
+        extrasHadDisplay = false;
+        renderPipeline.skipNextTransition();
     }
 
     //------------------------------------------------
