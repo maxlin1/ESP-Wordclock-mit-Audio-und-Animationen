@@ -130,5 +130,12 @@ jobs:
           ---
           ${notes}"
           fi
-          gh release create "$tag" dist/*.bin dist/SHA256SUMS.txt \
-            --title "$title" --notes "$notes" --target "$GITHUB_SHA"
+          if [ "$tag" != "firmware" ] && gh release view "$tag" >/dev/null 2>&1; then
+            # Release was created on the website together with the tag:
+            # fill in title, notes and files.
+            gh release edit "$tag" --title "$title" --notes "$notes"
+            gh release upload "$tag" dist/*.bin dist/SHA256SUMS.txt --clobber
+          else
+            gh release create "$tag" dist/*.bin dist/SHA256SUMS.txt \
+              --title "$title" --notes "$notes" --target "$GITHUB_SHA"
+          fi
