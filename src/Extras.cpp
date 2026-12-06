@@ -1166,7 +1166,17 @@ void handleGetAll() {
     if (!authorized()) {
         return;
     }
-    DynamicJsonDocument doc(12288);
+    DynamicJsonDocument doc(20480);
+    // Lists first: if the document ever gets full, the events are cut, not
+    // the animations and sounds every page needs.
+    JsonArray sets = doc.createNestedArray("soundSets");
+    for (const SoundSet &s : SOUND_SETS) {
+        sets.add(s.name);
+    }
+    JsonArray animations = doc.createNestedArray("animations");
+    for (uint8_t i = 0; i < AnimationPlayer::count(); i++) {
+        animations.add(AnimationPlayer::name(i));
+    }
     settingsToJson(doc.createNestedObject("settings"));
     eventsToJson(doc.createNestedArray("events"));
 
@@ -1179,14 +1189,8 @@ void handleGetAll() {
     status["quietNow"] = localTime(tm) && isQuietHour(tm.tm_hour);
     status["volumeNow"] = volume30();
     status["firmware"] = String(VERSION) + " + Extras " + EXTRAS_BUILD;
-
-    JsonArray sets = doc.createNestedArray("soundSets");
-    for (const SoundSet &s : SOUND_SETS) {
-        sets.add(s.name);
-    }
-    JsonArray animations = doc.createNestedArray("animations");
-    for (uint8_t i = 0; i < AnimationPlayer::count(); i++) {
-        animations.add(AnimationPlayer::name(i));
+    if (doc.overflowed()) {
+        Serial.println("Extras: /api/extras document too small");
     }
     sendJson(doc);
 }
