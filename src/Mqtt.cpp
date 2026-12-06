@@ -1085,7 +1085,9 @@ void Mqtt::publishDiscoveryConfigs() {
     String base = String(G.mqtt.topic);
 #if EXTRAS_ENABLED
     // The extras entities are collected in a second document first.
-    DynamicJsonDocument extrasDoc(12288);
+    // ~40 entities with three animation lists: keep plenty of room, a full
+    // document silently drops the last entries.
+    DynamicJsonDocument extrasDoc(24576);
 #endif
     DynamicJsonDocument doc(3072);
 
@@ -1203,6 +1205,9 @@ void Mqtt::publishDiscoveryConfigs() {
     // entity at a time, like the entities above.
     JsonObject cmps = extrasDoc.to<JsonObject>();
     extras::mqttAddDiscovery(cmps, unique_id, base);
+    if (extrasDoc.overflowed()) {
+        Serial.println("MQTT: extras discovery document too small");
+    }
     for (JsonPair component : cmps) {
         JsonObjectConst c = component.value().as<JsonObjectConst>();
         const char *platform = c["p"] | "sensor";
