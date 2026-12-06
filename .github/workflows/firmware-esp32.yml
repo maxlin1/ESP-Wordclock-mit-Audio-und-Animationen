@@ -37,6 +37,8 @@ jobs:
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # tags for the version shown on the clock
 
       - uses: actions/setup-python@v5
         with:
@@ -116,9 +118,17 @@ jobs:
 
           - **wortuhr-esp32-komplett.bin** – Erstinstallation per USB, z. B. mit https://web.esphome.io
           - **wortuhr-esp32-update.bin** – Update über WLAN: http://<IP-der-Uhr>:81/update"
+          title="Wortuhr-Firmware ESP32 (${GITHUB_SHA::7})"
           if [ "$tag" = "firmware" ]; then
             gh release delete firmware --yes --cleanup-tag || true
+          else
+            # version release: title and the matching section of CHANGELOG.md
+            title="Wortuhr-Firmware $tag"
+            changes=$(awk -v t="## $tag " 'index($0, t) == 1 {on=1; next} on && /^(## |---)/ {exit} on' CHANGELOG.md)
+            notes="${changes}
+
+          ---
+          ${notes}"
           fi
           gh release create "$tag" dist/*.bin dist/SHA256SUMS.txt \
-            --title "Wortuhr-Firmware ESP32 (${GITHUB_SHA::7})" \
-            --notes "$notes" --target "$GITHUB_SHA"
+            --title "$title" --notes "$notes" --target "$GITHUB_SHA"

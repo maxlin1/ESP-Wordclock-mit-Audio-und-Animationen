@@ -1,5 +1,51 @@
 # Changelog
 
+Versionen dieses Projekts (ESP-Wordclock mit Audio und Animationen). Darunter
+folgt der Changelog des Original-Projekts ESPWortuhr.
+
+## v1.0.0 – 6. Dezember 2026
+
+Erste nummerierte Version. Basis: ESPWortuhr 5.0.0 mit den Funktionen der
+Wortuhr_mp3 von Manfred Hofmann, nur für den ESP32 (ESP32 D1 mini).
+
+### Funktionen
+
+- **Sound** über DFPlayer Mini: Stundengong mit 17 Klängen pro Wochentag, Ansagen von Uhrzeit, Datum und Raumklima (Vicki oder Hans), Zufallstöne, Lautstärke nach Tageszeit, Nachtruhe.
+- **Animationen**: die 58 Animationen der alten Uhr plus Adventskerzen, fest in der Firmware.
+- **Zur vollen Stunde** eine Animation passend zur Uhrzeit, eine zufällige oder eine bestimmte. Danach erscheint die neue Uhrzeit direkt, ohne zusätzlichen Übergang.
+- **Ereignisse** (Geburtstage, Feiertage …) mit Lauftext, Ton und Animationen; Import der `events.json` der alten Uhr.
+- **Adventskerzen** an den vier Adventssonntagen mit 1 bis 4 brennenden Kerzen, Termine werden jedes Jahr selbst berechnet (abschaltbar).
+- **Zufällige Übergänge** alle 5 Minuten: alle 10 Effekte kommen der Reihe nach dran, keiner zweimal hintereinander.
+- **Automatischer Farbwechsel** alle 5 Minuten, stündlich, täglich oder fließend.
+- **Raumklima** mit BME280 / BMP280.
+- **Home Assistant** per MQTT mit automatischer Erkennung aller Einstellungen.
+- **Alexa ohne Home Assistant** (Hue-Emulation, unter Smart Home einschaltbar).
+- **Minuten-LEDs** wahlweise am Anfang oder am Ende der LED-Kette.
+- **Taster** auf GPIO 16, 19 und 23 passend zur eigenen Platine.
+- **Firmware-Update** in der Weboberfläche mit Fortschrittsanzeige.
+
+### Hardware und Doku
+
+- Eigene Platine 120 × 32 mm (`hardware/`, Bestellung bei Aisler, siehe `docs/PLATINE.md`).
+- Bauanleitung für Front, Lichtgitter und Rückwand (`docs/BAUANLEITUNG.md`, `tools/make_front.py`).
+
+### Behoben
+
+- MP3-Modul bleibt nach einem Firmware-Update nicht mehr stumm (Reset beim Start).
+- Alexa „Uhr aus“ schaltet die Uhr wirklich aus.
+- IP-Adresse beim Start läuft richtig herum durch (Minuten-LED-Position wird früh geladen).
+- Vollständige Animationslisten in Weboberfläche und Home Assistant.
+
+### Entfernt
+
+- ESP8266-Unterstützung.
+- Weboberfläche nur noch auf Deutsch und Englisch.
+- Anleitung und README des Original-Projekts.
+
+---
+
+# Changelog ESPWortuhr
+
 ## V5.0.0
 
 Version 5.0.0 is the first stable release of the 5.x line. It brings a new web interface, gradient and per-word colouring, a new render pipeline for colours and transitions, a WiFi setup portal that works without a home network, a reworked Home Assistant integration and many stability fixes. The changes in detail are listed under the release candidates rc.1 to rc.4 below.
