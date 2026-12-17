@@ -501,7 +501,8 @@ let TRANSLATION_DE_DE = {
 		"h1": "Ereignisse",
 		"list": {
 			"h2": "Ereignisse",
-			"help": "Am eingestellten Tag zeigt die Uhr zur gewählten Uhrzeit die Animation, den Lauftext und spielt den Ton ab – auf Wunsch wiederholt. Ist ein Jahr eingetragen, wird „YY“ im Text durch das Alter ersetzt.",
+			"help": "Am eingestellten Tag zeigt die Uhr zur gewählten Uhrzeit die Animation, den Lauftext und spielt den Ton ab – auf Wunsch wiederholt.",
+			"yy-help": "<b>Alter automatisch einsetzen:</b> Trage bei „Geburtsjahr“ das Jahr ein (z. B. 1990) und schreibe im Text „YY“ an die Stelle, an der das Alter stehen soll – in Großbuchstaben. Aus „Anna wird heute YY!“ wird 2026 automatisch „Anna wird heute 36!“, nächstes Jahr „37“. Das klappt auch für Jahrestage, z. B. „YY Jahre verheiratet“ mit dem Hochzeitsjahr. Ohne Jahr bleibt „YY“ einfach im Text stehen. Mit „Testen“ siehst du sofort, wie der Text aussieht.",
 			"enabled": "Ereignisse anzeigen",
 			"advent": "Adventskranz",
 			"advent-help": "An den vier Adventssonntagen zeigt die Uhr von 8 bis 20 Uhr alle zwei Stunden einen Adventskranz mit 1 bis 4 brennenden Kerzen, „Schönen 2. Advent!“ und ein Weihnachtslied. Die Termine rechnet die Uhr jedes Jahr selbst aus. Ein eigenes Ereignis am selben Tag hat Vorrang.",
@@ -523,6 +524,7 @@ let TRANSLATION_DE_DE = {
 			"minutes": "Min.",
 			"until": "bis",
 			"text": "Text",
+			"text-placeholder": "z. B. Anna wird heute YY!",
 			"sound": "Ton",
 			"pre": "Animation vorher",
 			"post": "Animation nachher",

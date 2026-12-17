@@ -438,7 +438,7 @@
 			addOption(repeat, String(minutes), text, eventData.interval === minutes);
 		});
 
-		const text = inputElement("text", eventData.text, { maxlength: 80 });
+		const text = inputElement("text", eventData.text, { maxlength: 80, placeholder: tr("events.fields.text-placeholder") });
 		text.dataset.key = "text";
 
 		const sound = document.createElement("select");

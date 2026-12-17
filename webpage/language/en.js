@@ -501,7 +501,8 @@ let TRANSLATION_EN_US = {
 		"h1": "Events",
 		"list": {
 			"h2": "Events",
-			"help": "On the given day the clock shows the animation and the scrolling text and plays the sound at the chosen time – repeated if you like. If a year is entered, “YY” in the text is replaced by the age.",
+			"help": "On the given day the clock shows the animation and the scrolling text and plays the sound at the chosen time – repeated if you like.",
+			"yy-help": "<b>Insert the age automatically:</b> enter the year in “Year of birth” (e.g. 1990) and write “YY” in capitals where the age should appear in the text. “Anna turns YY today!” becomes “Anna turns 36 today!” in 2026 and “37” next year. This also works for anniversaries, e.g. “YY years married” with the wedding year. Without a year, “YY” stays in the text as it is. “Test” shows the result right away.",
 			"enabled": "Show events",
 			"advent": "Advent wreath",
 			"advent-help": "On the four Sundays of Advent the clock shows an Advent wreath with 1 to 4 burning candles, a greeting and a Christmas song every two hours from 8 am to 8 pm. The dates are calculated every year. An own event on the same day takes priority.",
@@ -523,6 +524,7 @@ let TRANSLATION_EN_US = {
 			"minutes": "min",
 			"until": "until",
 			"text": "Text",
+			"text-placeholder": "e.g. Anna turns YY today!",
 			"sound": "Sound",
 			"pre": "Animation before",
 			"post": "Animation after",
