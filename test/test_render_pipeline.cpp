@@ -33,9 +33,12 @@ struct FakeLed {
     void applyMirroringAndReverseIfDefined() {}
 };
 
+// Which rows light up: 0 = even rows, 1 = odd rows (a "different time")
+uint8_t faceParity = 0;
+
 struct FakeClockType {
     bool getFrontMatrixPixel(uint8_t row, uint8_t col) const {
-        return (row % 2) == 0 && col < 6;
+        return (row % 2) == faceParity && col < 6;
     }
     uint8_t rowsWordMatrix() const { return ROWS; }
     uint8_t colsWordMatrix() const { return COLS; }
@@ -244,6 +247,58 @@ void newWordsInTheDarkComeBackColoured() {
     }
 }
 
+/*
+ * An event with a scrolling text (Advent: animation, "Schönen 3. Advent!",
+ * animation) hands the front matrix to another mode. The time changes
+ * meanwhile. When the clock comes back the new face is shown directly, but
+ * the transition still held the face from before the event - and the next
+ * colour or brightness refresh put that old time back on the strip.
+ */
+int litCellsOfFace(uint8_t parity) {
+    int count = 0;
+    for (uint8_t row = 0; row < ROWS; row++) {
+        for (uint8_t col = 0; col < COLS; col++) {
+            const RgbfColor &cell = led.shown[row][col];
+            const bool lit = cell.R > 0 || cell.G > 0 || cell.B > 0;
+            if (lit && (row % 2) == parity && col < 6) {
+                count++;
+            }
+        }
+    }
+    return count;
+}
+
+void newTimeSurvivesScrollingText() {
+    const uint8_t types[] = {FADE, RANDOM};
+
+    for (const uint8_t type : types) {
+        struct tm tm = {};
+        faceParity = 0;
+        startClock(type, tm);
+
+        // the event takes over the front matrix
+        G.prog = COMMAND_MODE_SCROLLINGTEXT;
+        pump(tm);
+
+        // the time changed while the text was running
+        faceParity = 1;
+        G.prog = COMMAND_IDLE;
+        _minute = 5;
+        ledSet(WordclockChanges::Words);
+        pump(tm);
+
+        // automatic colour change, brightness sensor ...
+        setGain(.9f, tm);
+
+        snprintf(message, sizeof message,
+                 "transition type %u after scrolling text: %d cells of the "
+                 "old time lit, %d of the new",
+                 type, litCellsOfFace(0), litCellsOfFace(1));
+        check(litCellsOfFace(0) == 0 && litCellsOfFace(1) > 0, message);
+    }
+    faceParity = 0;
+}
+
 } // namespace
 
 int main() {
@@ -251,5 +306,6 @@ int main() {
     randomWordsSurviveBrightnessChanges();
     aMinuteTickKeepsTheWordHues();
     newWordsInTheDarkComeBackColoured();
+    newTimeSurvivesScrollingText();
     return report("render pipeline");
 }
