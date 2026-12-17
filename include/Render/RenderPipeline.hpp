@@ -161,6 +161,7 @@ bool RenderPipeline::ensureTransition() {
     renderFace();
     created->seed(m_face, m_foreground, m_background);
     m_transition = created;
+    m_resyncFace = false;
     return true;
 }
 
@@ -226,6 +227,11 @@ void RenderPipeline::applyDisplayAction(const DisplayAction &action,
                                         uint8_t minute) {
     // Led::set() only ever runs for the word clock, so reaching here means the
     // front matrix holds a calculated clock face.
+    if (!m_faceCalculated) {
+        // Back from another mode: this face goes to the strip directly, the
+        // transition has to take it over as well (see transitionStep).
+        m_resyncFace = true;
+    }
     m_faceCalculated = true;
 
     if (action.rebuildMatrix) {
@@ -379,6 +385,17 @@ void RenderPipeline::plainStep() {
 void RenderPipeline::transitionStep(struct tm &tm) {
     bool changed = m_redrawPending;
     m_redrawPending = false;
+
+    if (m_resyncFace) {
+        // The time may have changed while another mode had the display (an
+        // event with scrolling text, for example). Take over the face that is
+        // on the strip now, without an animation; otherwise the next colour
+        // or brightness refresh would bring back the time from before.
+        m_resyncFace = false;
+        renderFace();
+        m_transition->seed(m_face, m_foreground, m_background);
+        changed = true;
+    }
 
     if (transitionSettingsChanged() || m_startPending) {
         m_startPending = false;
