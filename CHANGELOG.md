@@ -35,6 +35,7 @@ Wortuhr_mp3 von Manfred Hofmann, nur für den ESP32 (ESP32 D1 mini).
 - Alexa „Uhr aus“ schaltet die Uhr wirklich aus.
 - IP-Adresse beim Start läuft richtig herum durch (Minuten-LED-Position wird früh geladen).
 - Vollständige Animationslisten in Weboberfläche und Home Assistant.
+- Nach einem Ereignis mit Lauftext (z. B. Advent) springt die Uhr nicht mehr auf die Uhrzeit von vor dem Ereignis zurück.
 
 ### Entfernt
 
